@@ -29,6 +29,7 @@ const DEFAULT_EXPLORE_LINKS: FooterNavLink[] = [
 const DEFAULT_PAGE_LINKS: FooterNavLink[] = [
   { _key: "about", label: "About Us", href: "/about" },
   { _key: "contact", label: "Contact Us", href: "/contact" },
+  { _key: "faq", label: "FAQ", href: "/faq" },
   { _key: "2", label: "Privacy Policy", href: "/privacy-policy" },
   { _key: "3", label: "Terms & Conditions", href: "/terms-and-conditions" },
   { _key: "4", label: "Refund Policy", href: "/refund-policy" },
@@ -121,7 +122,11 @@ export default function MarketingFooterSection({ settings }: MarketingFooterSect
 
   const hasAbout = rawPageLinks.some((l) => l.href === "/about");
   const hasContact = rawPageLinks.some((l) => l.href === "/contact");
+  const hasFaq = rawPageLinks.some((l) => l.href === "/faq");
   const pageLinks: FooterNavLink[] = [...rawPageLinks];
+  if (!hasFaq) {
+    pageLinks.unshift({ _key: "faq", label: "FAQ", href: "/faq" });
+  }
   if (!hasContact) {
     pageLinks.unshift({ _key: "contact", label: "Contact Us", href: "/contact" });
   }

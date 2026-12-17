@@ -18,6 +18,7 @@ const STATIC_PUBLIC_ROUTES: Array<{
   { path: "/google-apply", changeFrequency: "monthly", priority: 0.7 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/faq", changeFrequency: "monthly", priority: 0.7 },
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.4 },
   { path: "/terms-and-conditions", changeFrequency: "yearly", priority: 0.4 },
   { path: "/refund-policy", changeFrequency: "yearly", priority: 0.4 },

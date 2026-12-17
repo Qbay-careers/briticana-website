@@ -38,9 +38,12 @@ export default function MarketingNav({ settings: _settings }: MarketingNavProps)
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // Close mobile drawer on route change
+  // Close mobile drawer on route change & mark site as entered when navigating non-home routes
   useEffect(() => {
     setIsMobileOpen(false);
+    if (pathname !== "/" && typeof window !== "undefined") {
+      (window as unknown as { __britiIntroPlayed?: boolean }).__britiIntroPlayed = true;
+    }
   }, [pathname]);
 
   // Handle sticky header scroll detection
@@ -64,6 +67,17 @@ export default function MarketingNav({ settings: _settings }: MarketingNavProps)
       document.body.style.overflow = "";
     };
   }, [isMobileOpen]);
+
+  // Auto-close mobile drawer when screen resizes to desktop width (>= 992px)
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 992) {
+        setIsMobileOpen(false);
+      }
+    };
+    window.addEventListener("resize", handleResize, { passive: true });
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   return (
     <header className={`briti-header ${isScrolled ? "is-sticky" : ""}`}>
@@ -156,49 +170,51 @@ export default function MarketingNav({ settings: _settings }: MarketingNavProps)
         </div>
       </div>
 
-      {/* ── Mobile Drawer (< 992px) ── */}
-      <div
-        className={`briti-mobile-drawer ${isMobileOpen ? "is-open" : ""}`}
-        aria-hidden={!isMobileOpen}
-      >
-        <div className="container py-3">
-          <ul className="briti-mobile-nav-list list-unstyled mb-3">
-            {NAV_LINKS.map((link) => {
-              const active = isLinkActive(pathname, link.href);
-              return (
-                <li key={link.href} className="briti-mobile-nav-item">
-                  <Link
-                    href={link.href}
-                    prefetch={true}
-                    className={`briti-mobile-nav-link ${active ? "active" : ""}`}
-                    onClick={() => setIsMobileOpen(false)}
-                    aria-current={active ? "page" : undefined}
-                  >
-                    <span>{link.label}</span>
-                    <i className="ri-arrow-right-s-line" aria-hidden="true" />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+      {/* ── Mobile Drawer (< 992px) — Rendered only when hamburger menu is toggled ── */}
+      {isMobileOpen && (
+        <div
+          className="briti-mobile-drawer is-open d-lg-none"
+          aria-hidden={false}
+        >
+          <div className="container py-3">
+            <ul className="briti-mobile-nav-list list-unstyled mb-3">
+              {NAV_LINKS.map((link) => {
+                const active = isLinkActive(pathname, link.href);
+                return (
+                  <li key={link.href} className="briti-mobile-nav-item">
+                    <Link
+                      href={link.href}
+                      prefetch={true}
+                      className={`briti-mobile-nav-link ${active ? "active" : ""}`}
+                      onClick={() => setIsMobileOpen(false)}
+                      aria-current={active ? "page" : undefined}
+                    >
+                      <span>{link.label}</span>
+                      <i className="ri-arrow-right-s-line" aria-hidden="true" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
 
-          <div className="pt-2 pb-3 border-top border-light-subtle">
-            <MarketingCtaLink
-              href={applyUrl}
-              className="main-btn w-100 justify-content-center text-center py-3"
-              onClick={() => setIsMobileOpen(false)}
-            >
-              <span>Apply Now</span>
-              <i className="ri-arrow-right-line ms-2" aria-hidden="true" />
-            </MarketingCtaLink>
+            <div className="pt-2 pb-3 border-top border-light-subtle">
+              <MarketingCtaLink
+                href={applyUrl}
+                className="main-btn w-100 justify-content-center text-center py-3"
+                onClick={() => setIsMobileOpen(false)}
+              >
+                <span>Apply Now</span>
+                <i className="ri-arrow-right-line ms-2" aria-hidden="true" />
+              </MarketingCtaLink>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Backdrop overlay for mobile menu */}
       {isMobileOpen && (
         <div
-          className="briti-mobile-backdrop"
+          className="briti-mobile-backdrop d-lg-none"
           onClick={() => setIsMobileOpen(false)}
           aria-hidden="true"
         />

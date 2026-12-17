@@ -4,28 +4,30 @@
 /* ── Unified Briticana Design System Tokens ────────────────────── */
 :root,
 .marketing-home-root {
-  --briti-navy: #0b132b;
-  --briti-navy-soft: #0f172a;
+  --briti-navy: #0f292e;
+  --briti-navy-soft: #134e4a;
   --briti-slate: #334155;
   --briti-muted: #475569;
-  --briti-blue: #2563eb;
-  --briti-blue-hover: #1d4ed8;
-  --briti-violet: #6d4aff;
-  --briti-gradient: linear-gradient(135deg, #2563eb 0%, #6d4aff 100%);
-  --briti-gradient-hover: linear-gradient(135deg, #1d4ed8 0%, #5b38eb 100%);
-  --briti-gradient-deep: linear-gradient(135deg, #0b132b 0%, #1e3a8a 55%, #312e81 100%);
+  --briti-blue: #0f766e;
+  --briti-blue-hover: #0d9488;
+  --briti-violet: #0d9488;
+  --briti-sky: #76caf9;
+  --briti-ice: #EAF2FA;
+  --briti-gradient: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  --briti-gradient-hover: linear-gradient(135deg, #115e59 0%, #0f766e 100%);
+  --briti-gradient-deep: linear-gradient(135deg, #0a2328 0%, #0f3f42 55%, #115e59 100%);
   --briti-bg: #f8fafc;
   --briti-surface: #ffffff;
-  --briti-surface-alt: #f1f5f9;
-  --briti-surface-tint: #eef2ff;
-  --briti-border: rgba(15, 23, 42, 0.08);
-  --briti-border-accent: rgba(37, 99, 235, 0.18);
+  --briti-surface-alt: #f0fdfa;
+  --briti-surface-tint: #f0fdfa;
+  --briti-border: rgba(15, 118, 110, 0.12);
+  --briti-border-accent: rgba(15, 118, 110, 0.24);
 
   /* Override legacy template variables for complete visual cohesion */
   --bodyColor: #334155;
-  --mainColor: #2563eb;
-  --headingColor: #0b132b;
-  --optionalColor: #dbeafe;
+  --mainColor: #0f766e;
+  --headingColor: #0f292e;
+  --optionalColor: #f0fdfa;
 }
 
 .marketing-home-root {
@@ -47,22 +49,50 @@
   left: 0;
   width: 100%;
   z-index: 1050;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
-  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  background: #EAF2FA;
+  border-bottom: 1px solid rgba(4, 29, 66, 0.1);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.briti-header .container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.briti-header-desktop {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .briti-header-desktop {
+    display: block !important;
+  }
+}
+
+.briti-header-desktop nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 
 .briti-header.is-sticky {
-  background: rgba(255, 255, 255, 0.97);
-  box-shadow: 0 4px 24px -2px rgba(11, 19, 43, 0.06);
-  border-bottom-color: rgba(15, 23, 42, 0.08);
+  background: #EAF2FA;
+  box-shadow: 0 4px 24px -2px rgba(4, 29, 66, 0.12);
+  border-bottom-color: rgba(4, 29, 66, 0.14);
 }
 
 .briti-brand {
   outline: none;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }
 
 .briti-logo-img {
@@ -85,6 +115,10 @@
 .briti-nav-list {
   margin: 0 auto;
   padding: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .briti-nav-item {
@@ -138,12 +172,12 @@
 }
 
 .briti-nav-link:hover {
-  color: var(--briti-blue);
-  background-color: rgba(37, 99, 235, 0.06);
+  color: #082650;
+  background-color: rgba(8, 38, 80, 0.08);
 }
 
 .briti-nav-link.active {
-  color: var(--briti-blue);
+  color: #082650;
   font-weight: 600;
 }
 
@@ -154,7 +188,7 @@
   right: 12px;
   height: 2.5px;
   border-radius: 99px;
-  background: var(--briti-gradient);
+  background: #082650;
 }
 
 .briti-apply-btn {
@@ -162,10 +196,11 @@
   border-radius: 999px;
   font-size: 14.5px;
   font-weight: 600;
-  background: var(--briti-gradient);
+  background: #082650;
+  border: 1px solid #082650;
   color: #ffffff !important;
-  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.28);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 4px 14px rgba(8, 38, 80, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -177,8 +212,9 @@
 
 .briti-apply-btn:hover {
   transform: translateY(-2px);
-  background: var(--briti-gradient-hover);
-  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.38);
+  background: #103F78;
+  border-color: #103F78;
+  box-shadow: 0 8px 22px rgba(8, 38, 80, 0.3);
   color: #ffffff !important;
 }
 
@@ -187,7 +223,7 @@
   font-size: 13px;
   font-weight: 600;
   border-radius: 999px;
-  background: var(--briti-gradient);
+  background: #082650;
   color: #ffffff !important;
   text-decoration: none;
   touch-action: manipulation;
@@ -202,8 +238,8 @@
   width: 42px;
   height: 42px;
   padding: 0;
-  background: rgba(15, 23, 42, 0.04);
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(8, 38, 80, 0.05);
+  border: 1px solid rgba(8, 38, 80, 0.12);
   border-radius: 10px;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease;
@@ -214,8 +250,8 @@
 }
 
 .briti-hamburger:hover {
-  background: rgba(37, 99, 235, 0.08);
-  border-color: rgba(37, 99, 235, 0.2);
+  background: rgba(8, 38, 80, 0.1);
+  border-color: rgba(8, 38, 80, 0.24);
 }
 
 .briti-hamburger-box {
@@ -274,6 +310,21 @@
 }
 
 @media (max-width: 991.98px) {
+  .briti-header-mobile {
+    display: block;
+  }
+  .briti-header-mobile .container > .d-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .briti-header-mobile .d-flex {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
   .briti-header-mobile .container {
     padding-left: 16px;
     padding-right: 16px;
@@ -300,28 +351,58 @@
   }
 }
 
+/* Strict desktop rule: Never display mobile nav header, drawer or backdrop on desktop (>= 992px) */
+@media (min-width: 992px) {
+  .briti-header-mobile,
+  .briti-mobile-drawer,
+  .briti-mobile-backdrop {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+  }
+}
+
 .briti-mobile-drawer {
+  display: none;
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 20px 40px rgba(11, 19, 43, 0.1);
+  background: #EAF2FA;
+  border-bottom: 1px solid rgba(4, 29, 66, 0.12);
+  box-shadow: 0 20px 40px rgba(4, 29, 66, 0.12);
   max-height: 0;
   opacity: 0;
   overflow: hidden;
   pointer-events: none;
   transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  z-index: 1045;
 }
 
-.briti-mobile-drawer.is-open {
-  max-height: 85vh;
-  opacity: 1;
-  overflow-y: auto;
-  pointer-events: auto;
+@media (max-width: 991.98px) {
+  .briti-mobile-drawer.is-open {
+    display: block !important;
+    max-height: 85vh;
+    opacity: 1;
+    overflow-y: auto;
+    pointer-events: auto;
+    animation: britiDrawerSlideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes britiDrawerSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .briti-mobile-nav-list {
@@ -349,13 +430,13 @@
 
 .briti-mobile-nav-link:hover,
 .briti-mobile-nav-link:active {
-  background-color: rgba(37, 99, 235, 0.06);
-  color: var(--briti-blue);
+  background-color: rgba(8, 38, 80, 0.07);
+  color: #082650;
 }
 
 .briti-mobile-nav-link.active {
-  background-color: rgba(37, 99, 235, 0.09);
-  color: var(--briti-blue);
+  background-color: rgba(8, 38, 80, 0.11);
+  color: #082650;
   font-weight: 600;
 }
 
@@ -712,12 +793,12 @@
   }
 }
 
-/* ── Six Feature Divs Section Directly Below Hero (Clean White Cards, Royal Blue Icons) ── */
+/* ── Six Feature Divs Section Directly Below Hero (Clean White Cards, Friendly Teal Accents) ── */
 .marketing-home-root .briti-six-features-section {
   padding: clamp(28px, 3.5vw, 42px) 0 !important;
-  background: var(--briti-bg, #f8fafc) !important;
-  border-top: 1px solid rgba(0, 40, 110, 0.08) !important;
-  border-bottom: 1px solid rgba(0, 40, 110, 0.06) !important;
+  background: #f8fbfb !important;
+  border-top: 1px solid rgba(15, 118, 110, 0.1) !important;
+  border-bottom: 1px solid rgba(15, 118, 110, 0.08) !important;
 }
 
 .marketing-home-root .briti-six-features-grid {
@@ -736,8 +817,8 @@
   justify-content: space-between !important;
   border-radius: 12px !important;
   background: #ffffff !important;
-  border: 1px solid rgba(0, 40, 110, 0.09) !important;
-  box-shadow: 0 4px 18px rgba(0, 24, 72, 0.06) !important;
+  border: 1px solid #d9ece8 !important;
+  box-shadow: 0 4px 18px rgba(15, 118, 110, 0.05) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   transition:
@@ -753,8 +834,8 @@
 
 .marketing-home-root .briti-six-feature-card:hover {
   transform: translateY(-2px) !important;
-  border-color: #3b82f6 !important;
-  box-shadow: 0 10px 24px -6px rgba(0, 53, 148, 0.14) !important;
+  border-color: #5eead4 !important;
+  box-shadow: 0 10px 24px -6px rgba(15, 118, 110, 0.14) !important;
 }
 
 .marketing-home-root .briti-six-feature-card__top {
@@ -769,8 +850,8 @@
   width: 34px !important;
   height: 34px !important;
   border-radius: 7px !important;
-  background: #003885 !important;
-  border: 1px solid #003885 !important;
+  background: #0f766e !important;
+  border: 1px solid #0f766e !important;
   color: #ffffff !important;
   box-shadow: none !important;
   transform: none !important;
@@ -784,8 +865,8 @@
 
 .marketing-home-root .briti-six-feature-card:hover .briti-six-feature-card__icon-wrap {
   transform: none !important;
-  background: #004ecc !important;
-  border-color: #004ecc !important;
+  background: #0d9488 !important;
+  border-color: #0d9488 !important;
   color: #ffffff !important;
   box-shadow: none !important;
 }
@@ -803,9 +884,9 @@
   align-items: center !important;
   padding: 2px 8px !important;
   border-radius: 5px !important;
-  background: #eff6ff !important;
-  border: 1px solid #dbeafe !important;
-  color: #003885 !important;
+  background: #f0fdfa !important;
+  border: 1px solid #ccfbf1 !important;
+  color: #0f766e !important;
   font-size: 0.70rem !important;
   font-weight: 600 !important;
   letter-spacing: 0 !important;
@@ -820,27 +901,27 @@
   height: 20px !important;
   padding: 0 6px !important;
   border-radius: 5px !important;
-  background: #eff6ff !important;
-  border: 1px solid #dbeafe !important;
+  background: #f0fdfa !important;
+  border: 1px solid #ccfbf1 !important;
   font-size: 0.68rem !important;
   font-weight: 700 !important;
   font-variant-numeric: tabular-nums !important;
   letter-spacing: 0.02em !important;
-  color: #003885 !important;
+  color: #0f766e !important;
 }
 
 .marketing-home-root .briti-six-feature-card__title {
   font-size: 0.94rem !important;
   font-weight: 800 !important;
   letter-spacing: -0.015em !important;
-  color: #0b1c3e !important;
+  color: #0f292e !important;
   margin: 0 0 3px !important;
   line-height: 1.25 !important;
   transition: color 0.18s ease !important;
 }
 
 .marketing-home-root .briti-six-feature-card:hover .briti-six-feature-card__title {
-  color: #003885 !important;
+  color: #0f766e !important;
 }
 
 .marketing-home-root .briti-six-feature-card__desc {
@@ -969,8 +1050,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 18px rgba(11, 19, 43, 0.12);
-  border: none;
+  background: #ffffff;
+  color: #0f766e;
+  border: 1px solid #ccfbf1;
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.1);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.marketing-home-root .testimonial-nav .btn:hover {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
 }
 .marketing-home-root .testimonial-nav .btn i {
   font-size: 18px;
@@ -1171,7 +1260,7 @@
 }
 
 .marketing-home-root .briti-check-list li > i {
-  color: var(--briti-blue);
+  color: #0f766e;
   font-size: 18px;
   line-height: 1.45;
   flex-shrink: 0;
@@ -1182,9 +1271,52 @@
   color: #fff;
 }
 
-/* Home: "Why students trust" feature cards */
+/* Home: "Why students trust" feature cards & header alignment */
+.marketing-home-root .choose-us-area.marketing-home-section-y {
+  padding-top: clamp(32px, 3.2vw, 48px) !important;
+  padding-bottom: clamp(48px, 4.8vw, 72px) !important;
+}
+
+.marketing-home-root .choose-us-area .briti-choose-header {
+  max-width: 920px;
+  margin-bottom: 36px;
+}
+
+.marketing-home-root .choose-us-area .briti-choose-header__eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #475569;
+  margin: 0 auto 10px !important;
+}
+
+.marketing-home-root .choose-us-area .briti-choose-header__title {
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #0b132b;
+  margin: 0;
+}
+
+.marketing-home-root .choose-us-area .briti-choose-header__title span {
+  background: linear-gradient(135deg, #2563eb 0%, #6d4aff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #2563eb;
+}
+
+.marketing-home-root .choose-us-area .briti-choose-header__subtitle {
+  max-width: 720px;
+  margin: 14px auto 0 !important;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #475569;
+}
+
 .marketing-home-root .trust-feature-card {
-  border: 1px solid var(--briti-border);
+  border: 1px solid rgba(15, 23, 42, 0.08);
   transition: var(--transition, 0.3s);
 }
 
@@ -1209,7 +1341,7 @@
 
 .marketing-home-root .trust-feature-note {
   font-size: 18px;
-  color: var(--briti-navy);
+  color: #0b132b;
 }
 
 /* Footer - exact midnight navy design matching reference + GDPR compliance bar */
@@ -1318,28 +1450,80 @@
   margin: 0 auto;
 }
 
-/* Home: "How Briticana works" phase cards */
-.marketing-home-root .process-phase-card {
-  border: 1px solid var(--briti-border);
+/* Home: "How Briticana works" header alignment & blue-violet phase cards */
+.marketing-home-root .how-it-works-area.marketing-home-section-y {
+  padding-top: clamp(32px, 3.2vw, 48px) !important;
+  padding-bottom: clamp(48px, 4.8vw, 72px) !important;
+}
+
+.marketing-home-root .how-it-works-area .briti-how-header {
+  max-width: 920px;
+  margin-bottom: 36px;
+}
+
+.marketing-home-root .how-it-works-area .briti-how-header__eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #475569;
+  margin: 0 auto 10px !important;
+}
+
+.marketing-home-root .how-it-works-area .briti-how-header__title {
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #0b132b;
+  margin: 0;
+}
+
+.marketing-home-root .how-it-works-area .briti-how-header__title span {
+  background: linear-gradient(135deg, #2563eb 0%, #6d4aff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #2563eb;
+}
+
+.marketing-home-root .how-it-works-area .briti-how-header__subtitle {
+  max-width: 720px;
+  margin: 14px auto 0 !important;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #475569;
+}
+
+.marketing-home-root .how-it-works-area .process-phase-card {
+  border: 1px solid rgba(15, 23, 42, 0.08);
   border-radius: 18px !important;
   box-shadow: 0 4px 20px rgba(11, 19, 43, 0.03);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
 }
 
-.marketing-home-root .process-phase-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(37, 99, 235, 0.25);
-  box-shadow: 0 18px 40px rgba(37, 99, 235, 0.09);
+.marketing-home-root .how-it-works-area .process-phase-card h3 {
+  color: #0b132b;
 }
 
-.marketing-home-root .process-phase-card__num {
+.marketing-home-root .how-it-works-area .process-phase-card:hover {
+  transform: translateY(-5px);
+  border-color: #cbd5e1;
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.08);
+}
+
+.marketing-home-root .how-it-works-area .process-phase-card__num {
   width: 46px;
   height: 46px;
   flex-shrink: 0;
   font-weight: 700;
-  color: #fff;
-  background: var(--briti-gradient);
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+  color: #345B85;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.09) 0%, rgba(109, 74, 255, 0.09) 100%);
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  box-shadow: none;
+}
+
+.marketing-home-root .how-it-works-area .briti-check-list li > i {
+  color: #345B85;
 }
 
 /* Home: "For startups & founders" royal blue-indigo band override */
@@ -2153,9 +2337,9 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: rgba(37, 99, 235, 0.08);
-  border: 1px solid rgba(37, 99, 235, 0.16);
-  color: var(--briti-blue);
+  background: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  color: #0f766e;
   box-shadow: none;
 }
 
@@ -2163,45 +2347,52 @@
 .marketing-home-root .bg-03010d .about-content .top-title {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.2);
-  color: #93c5fd;
+  color: #99f6e4;
 }
 
 .marketing-home-root .section-title h2 span,
 .marketing-home-root .categories-content h2 span,
 .marketing-home-root .about-content h2 span {
-  background: var(--briti-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: var(--briti-blue);
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: #0f766e;
+  color: #0f766e;
 }
 
-/* Unify Primary Buttons (.main-btn) Across All Sections */
+/* Soften decorative theme underline/accent shapes to match friendly teal palette */
+.marketing-home-root .choose-us-area .section-title img,
+.marketing-home-root .how-it-works-area .section-title img,
+.marketing-home-root .testimonial-area .section-title img {
+  filter: hue-rotate(135deg) saturate(0.75) opacity(0.65);
+}
+
+/* Unify Primary Buttons (.main-btn) Across All Sections Below Hero */
 .marketing-home-root .main-btn {
-  background: var(--briti-gradient);
+  background: #0f766e;
   color: #ffffff !important;
   font-weight: 600;
   border-radius: 999px;
-  box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.32);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  box-shadow: 0 8px 22px -4px rgba(15, 118, 110, 0.24);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
 .marketing-home-root .main-btn:hover {
   transform: translateY(-2px);
-  background: var(--briti-gradient-hover);
+  background: #0d9488;
   color: #ffffff !important;
-  box-shadow: 0 14px 32px -4px rgba(37, 99, 235, 0.44);
+  box-shadow: 0 14px 30px -4px rgba(15, 118, 110, 0.32);
 }
 
 .marketing-home-root .main-btn.border-btn {
   background: #ffffff;
-  border: 1px solid rgba(37, 99, 235, 0.28);
-  color: var(--briti-blue) !important;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  border: 1px solid #99f6e4;
+  color: #0f766e !important;
+  box-shadow: 0 2px 10px rgba(15, 118, 110, 0.06);
 }
 
 .marketing-home-root .main-btn.border-btn:hover {
-  background: var(--briti-gradient);
+  background: #0f766e;
   border-color: transparent;
   color: #ffffff !important;
 }
@@ -2280,7 +2471,7 @@
 /* 3. Why Students Trust Feature Cards */
 .marketing-home-root .trust-feature-card {
   border-radius: 18px !important;
-  border: 1px solid var(--briti-border) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
   box-shadow: 0 4px 18px rgba(11, 19, 43, 0.03);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease !important;
 }
@@ -4929,14 +5120,14 @@
    Clean grids, restrained palette, realistic borders, natural typography
    ========================================================================== */
 
-/* 1. Global Header & Primary Buttons: Clean Solid Royal Blue (#1d4ed8), No Neon Gradients */
+/* 1. Global Header & Primary Buttons: Matched to Hero Navy (#082650) */
 .briti-apply-btn,
 .briti-mobile-cta-btn {
   border-radius: 9px !important;
-  background: #1d4ed8 !important;
-  border: 1px solid #1d4ed8 !important;
+  background: #082650 !important;
+  border: 1px solid #082650 !important;
   color: #ffffff !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 2px 6px rgba(8, 38, 80, 0.2) !important;
   font-weight: 600 !important;
   height: auto !important;
   min-height: auto !important;
@@ -4963,14 +5154,14 @@
 
 .briti-apply-btn:hover,
 .briti-mobile-cta-btn:hover {
-  background: #1e40af !important;
-  border-color: #1e40af !important;
+  background: #103F78 !important;
+  border-color: #103F78 !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 6px 14px rgba(8, 38, 80, 0.26) !important;
 }
 
 .briti-active-pill {
-  background: #1d4ed8 !important;
+  background: #082650 !important;
   height: 2px !important;
 }
 
@@ -5500,11 +5691,11 @@
 .marketing-home-root .briti-detail-snapshot__cta,
 .marketing-home-root .briti-career-matcher__cta {
   border-radius: 8px !important;
-  background: #1d4ed8 !important;
-  border: 1px solid #1d4ed8 !important;
+  background: #0f766e !important;
+  border: 1px solid #0f766e !important;
   color: #ffffff !important;
   font-weight: 600 !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.16) !important;
   filter: none !important;
 }
 
@@ -5512,10 +5703,10 @@
 .marketing-home-root .briti-detail-apply-btn:hover,
 .marketing-home-root .briti-detail-snapshot__cta:hover,
 .marketing-home-root .briti-career-matcher__cta:hover {
-  background: #1e40af !important;
-  border-color: #1e40af !important;
+  background: #0d9488 !important;
+  border-color: #0d9488 !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 6px 14px rgba(15, 118, 110, 0.22) !important;
 }
 
 .marketing-home-root .briti-detail-hero {
@@ -5565,7 +5756,7 @@
   min-height: auto !important;
   display: block !important;
   overflow: hidden;
-  background: #003885 !important;
+  background: #082650 !important;
   color: #ffffff;
   border-bottom: none !important;
 }
@@ -5573,7 +5764,11 @@
 .marketing-home-root .briti-royal-hero__top {
   position: relative;
   z-index: 2;
-  padding: clamp(18px, 2.2vw, 32px) 0 clamp(22px, 2.8vw, 38px) !important;
+  padding: clamp(24px, 3vw, 40px) clamp(16px, 2.5vw, 36px) !important;
+}
+
+.marketing-home-root .briti-royal-hero .container.mw-1380 {
+  max-width: 1480px;
 }
 
 /* Fill full desktop/laptop landscape viewport with royal blue so no white peeks at the bottom */
@@ -5586,31 +5781,37 @@
   }
 
   .marketing-home-root .briti-royal-hero__top {
-    padding: clamp(12px, 1.8vh, 22px) 0 clamp(30px, 5vh, 56px) !important;
+    padding: clamp(24px, 2.8vh, 42px) clamp(20px, 2.5vw, 40px) clamp(32px, 5vh, 56px) !important;
   }
 }
 
 .marketing-home-root .briti-royal-hero__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(18px, 2.4vw, 34px);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(24px, 2.5vw, 42px);
   align-items: center;
 }
 
 .marketing-home-root .briti-royal-hero__content {
   position: relative;
   z-index: 2;
-  max-width: 620px;
+  max-width: 840px;
   width: 100%;
-  padding-bottom: 0;
+  margin: 0 auto;
+  padding: 0 clamp(8px, 1vw, 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 /* Top Eyebrow: White Circle with Blue Square Dots + White Text */
 .marketing-home-root .briti-royal-hero__eyebrow {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
-  margin-bottom: clamp(12px, 1.4vw, 18px);
+  margin-bottom: 32px;
 }
 
 .marketing-home-root .briti-royal-hero__emblem {
@@ -5631,16 +5832,27 @@
   letter-spacing: 0.005em;
 }
 
-/* 3-Line Stacked Headline */
+/* Exact 2-Line Centered Display Headline on Desktop */
 .marketing-home-root .briti-royal-hero__headline {
-  margin: 0 0 clamp(14px, 1.6vw, 20px) !important;
-  font-size: clamp(2.15rem, 3.2vw, 3.2rem) !important;
+  width: 100%;
+  margin: 0 0 28px !important;
+  font-size: clamp(2.4rem, 3.55vw, 3.85rem) !important;
   font-weight: 800 !important;
   line-height: 1.14 !important;
-  letter-spacing: -0.02em !important;
+  letter-spacing: -0.012em !important;
   color: #ffffff !important;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+@media (min-width: 1200px) {
+  .marketing-home-root .briti-royal-hero__headline-line,
+  .marketing-home-root .briti-royal-hero__headline-accent {
+    white-space: nowrap;
+  }
 }
 
 .marketing-home-root .briti-royal-hero__headline-accent {
@@ -5649,11 +5861,12 @@
 
 /* Supporting Subheadline */
 .marketing-home-root .briti-royal-hero__subheadline {
-  margin: 0 0 clamp(18px, 2.2vw, 26px) !important;
-  font-size: clamp(0.96rem, 1.05vw, 1.06rem) !important;
-  line-height: 1.55 !important;
+  margin: 0 auto 32px !important;
+  font-size: clamp(1rem, 1.14vw, 1.14rem) !important;
+  line-height: 1.7 !important;
   color: rgba(255, 255, 255, 0.92) !important;
-  max-width: 530px;
+  max-width: 620px;
+  text-align: center;
 }
 
 /* Dual Pill Action Buttons */
@@ -5661,7 +5874,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  justify-content: center;
+  gap: 16px;
 }
 
 .marketing-home-root .briti-royal-hero__btn-primary {
@@ -5673,19 +5887,19 @@
   border-radius: 999px;
   background: #ffffff !important;
   border: 1.5px solid #ffffff !important;
-  color: #003885 !important;
+  color: #082650 !important;
   font-size: 0.96rem;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 8px 22px rgba(0, 16, 56, 0.22);
+  box-shadow: 0 8px 22px rgba(4, 18, 44, 0.28);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .marketing-home-root .briti-royal-hero__btn-primary:hover {
   transform: translateY(-2px);
   background: #f8fafc !important;
-  color: #002875 !important;
-  box-shadow: 0 12px 28px rgba(0, 16, 56, 0.3);
+  color: #061c3d !important;
+  box-shadow: 0 12px 28px rgba(4, 18, 44, 0.36);
 }
 
 .marketing-home-root .briti-royal-hero__btn-secondary {
@@ -5694,7 +5908,7 @@
   justify-content: center;
   padding: 13px 30px;
   border-radius: 999px;
-  background: rgba(0, 38, 102, 0.55) !important;
+  background: rgba(8, 38, 80, 0.72) !important;
   border: 1px solid rgba(118, 202, 249, 0.46) !important;
   color: #ffffff !important;
   font-size: 0.96rem;
@@ -5705,7 +5919,7 @@
 
 .marketing-home-root .briti-royal-hero__btn-secondary:hover {
   transform: translateY(-2px);
-  background: rgba(0, 48, 128, 0.78) !important;
+  background: rgba(16, 63, 120, 0.85) !important;
   border-color: #76caf9 !important;
   color: #ffffff !important;
 }
@@ -5737,6 +5951,8 @@
   display: block;
   user-select: none;
   pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 95% 90% at 50% 50%, #000000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 95% 90% at 50% 50%, #000000 72%, transparent 100%);
 }
 
 /* 4-Column Feature Strip Directly Below the Map on the Right Column */
@@ -5758,7 +5974,7 @@
   justify-content: center;
   text-align: center;
   gap: 9px;
-  padding: 4px 10px;
+  padding: 4px 6px;
 }
 
 .marketing-home-root .briti-royal-hero__pillar + .briti-royal-hero__pillar {
@@ -5769,22 +5985,22 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #0050b8;
+  background: #103F78;
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 18, 56, 0.22);
+  box-shadow: 0 4px 12px rgba(4, 18, 44, 0.28);
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .marketing-home-root .briti-royal-hero__pillar:hover .briti-royal-hero__pillar-icon {
   transform: translateY(-2px);
-  background: #085ed1;
+  background: #18549B;
 }
 
 .marketing-home-root .briti-royal-hero__pillar-title {
-  font-size: clamp(0.82rem, 0.92vw, 0.92rem);
+  font-size: clamp(0.76rem, 0.86vw, 0.92rem);
   font-weight: 500;
   color: #ffffff;
   line-height: 1.25;
@@ -5792,13 +6008,13 @@
 }
 
 /* ==========================================================================
-   What is Briticana? Section (.briti-about-section) — Clean, Simple & Matched to Royal Blue
+   What is Briticana? Section (.briti-about-section) — Custom #EDF3FA / #345B85 Palette
    ========================================================================== */
 .marketing-home-root .briti-about-section {
   padding: clamp(48px, 5.5vw, 76px) 0;
-  background: #ffffff;
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
+  background: #FFFFFF;
+  border-top: 1px solid #D2DFED;
+  border-bottom: 1px solid #D2DFED;
 }
 
 .marketing-home-root .briti-about__grid {
@@ -5808,16 +6024,14 @@
   align-items: stretch;
 }
 
-/* Left Column: Compact, Proportionate Royal Blue Structured Growth Path Card */
+/* Left Column: Soft Slate-Blue Structured Growth Path Panel */
 .marketing-home-root .briti-about__path-card {
-  border-radius: 16px;
+  border-radius: 18px;
   padding: clamp(24px, 2.8vw, 32px);
-  background:
-    radial-gradient(circle at 85% 15%, rgba(29, 108, 245, 0.35) 0%, transparent 52%),
-    linear-gradient(135deg, #002e85 0%, #003da8 100%);
-  border: 1px solid rgba(125, 211, 252, 0.25);
-  box-shadow: 0 12px 28px -8px rgba(0, 46, 133, 0.18);
-  color: #ffffff;
+  background: #EDF3FA;
+  border: 1px solid #D2DFED;
+  box-shadow: 0 12px 28px -8px rgba(16, 36, 59, 0.08);
+  color: #10243B;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -5830,24 +6044,24 @@
   gap: 8px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #FFFFFF;
+  border: 1px solid #D2DFED;
   font-size: 0.75rem;
-  font-weight: 600;
-  color: #ffffff;
+  font-weight: 700;
+  color: #345B85;
 }
 
 .marketing-home-root .briti-about__path-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #fde047;
+  background: #345B85;
 }
 
 .marketing-home-root .briti-about__path-heading {
   font-size: clamp(1.3rem, 1.8vw, 1.55rem);
-  font-weight: 700;
-  color: #ffffff;
+  font-weight: 800;
+  color: #10243B;
   line-height: 1.28;
   margin: 12px 0 0;
   letter-spacing: -0.015em;
@@ -5865,16 +6079,17 @@
   gap: 14px;
   padding: 13px 15px;
   border-radius: 12px;
-  background: rgba(0, 22, 72, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #FFFFFF;
+  border: 1px solid #D2DFED;
+  box-shadow: 0 2px 8px rgba(16, 36, 59, 0.04);
 }
 
 .marketing-home-root .briti-about__path-num {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: #ffffff;
-  color: #003594;
+  background: #345B85;
+  color: #FFFFFF;
   font-size: 0.78rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -5893,13 +6108,13 @@
 .marketing-home-root .briti-about__path-step-body strong {
   font-size: 0.94rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #10243B;
   line-height: 1.3;
 }
 
 .marketing-home-root .briti-about__path-step-body span {
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.85);
+  color: #475569;
   line-height: 1.45;
 }
 
@@ -5909,17 +6124,17 @@
   gap: 12px;
   padding: 12px 15px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(125, 211, 252, 0.28);
+  background: #FFFFFF;
+  border: 1px solid #D2DFED;
 }
 
 .marketing-home-root .briti-about__path-goal-icon {
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: rgba(253, 224, 71, 0.18);
-  border: 1px solid rgba(253, 224, 71, 0.45);
-  color: #fde047;
+  background: #EDF3FA;
+  border: 1px solid #D2DFED;
+  color: #345B85;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -5931,15 +6146,15 @@
   margin: 0;
   font-size: 0.84rem;
   line-height: 1.48;
-  color: rgba(255, 255, 255, 0.92);
+  color: #334155;
 }
 
 .marketing-home-root .briti-about__path-goal strong {
-  color: #ffffff;
+  color: #10243B;
   font-weight: 700;
 }
 
-/* Right Column: Clean, Simple, User-Friendly Content & Check Grid */
+/* Right Column: Clean, Friendly Content & Feature Boxes */
 .marketing-home-root .briti-about__content {
   display: flex;
   flex-direction: column;
@@ -5951,10 +6166,10 @@
   display: inline-flex;
   align-items: center;
   padding: 5px 12px;
-  border-radius: 6px;
-  background: #eff6ff;
-  border: 1px solid #dbeafe;
-  color: #003594;
+  border-radius: 999px;
+  background: #F5F8FC;
+  border: 1px solid #D2DFED;
+  color: #345B85;
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -5967,12 +6182,12 @@
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.02em;
-  color: #0b1c3e;
+  color: #10243B;
   margin: 0 0 14px;
 }
 
 .marketing-home-root .briti-about__title-accent {
-  color: #003594;
+  color: #345B85;
 }
 
 .marketing-home-root .briti-about__desc {
@@ -5985,7 +6200,7 @@
 .marketing-home-root .briti-about__list-heading {
   font-size: 0.94rem;
   font-weight: 700;
-  color: #0b1c3e;
+  color: #10243B;
   margin: 0 0 12px;
 }
 
@@ -6005,11 +6220,11 @@
   gap: 10px;
   padding: 10px 13px;
   border-radius: 10px;
-  background: #f4f7fc;
-  border: 1px solid #dbe6f5;
+  background: #F5F8FC;
+  border: 1px solid #D2DFED;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #0f172a;
+  color: #10243B;
   line-height: 1.35;
 }
 
@@ -6017,8 +6232,8 @@
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  background: #003594;
-  color: #ffffff;
+  background: #345B85;
+  color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -6036,36 +6251,36 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 24px;
-  border-radius: 10px;
-  background: #003594 !important;
-  border: 1px solid #003594 !important;
-  color: #ffffff !important;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: #345B85 !important;
+  border: 1px solid #345B85 !important;
+  color: #FFFFFF !important;
   font-size: 0.94rem;
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 2px 8px rgba(0, 53, 148, 0.16);
-  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 6px 18px rgba(52, 91, 133, 0.2);
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .marketing-home-root .briti-about__cta:hover {
-  background: #0d55e0 !important;
-  border-color: #0d55e0 !important;
-  color: #ffffff !important;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(0, 53, 148, 0.22);
+  background: #28486B !important;
+  border-color: #28486B !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(52, 91, 133, 0.28);
 }
 
 /* ==========================================================================
 /* ==========================================================================
-   Certification Section (.briti-cert-section) — 3 Feature Cards + Framed Certificate
+   Certification Section (.briti-cert-section) — Custom #345B85 / #D2DFED / #F5F8FC Palette
    ========================================================================== */
 .marketing-home-root .briti-cert-section {
   width: 100%;
   padding: clamp(54px, 6vw, 84px) 0;
-  background: #f7f9fd;
-  border-top: 1px solid #e6ecf5;
-  border-bottom: 1px solid #e6ecf5;
+  background: #F5F8FC;
+  border-top: 1px solid #D2DFED;
+  border-bottom: 1px solid #D2DFED;
 }
 
 .marketing-home-root .briti-cert__grid {
@@ -6086,8 +6301,9 @@
   align-items: center;
   padding: 6px 16px;
   border-radius: 999px;
-  background: #e6effd;
-  color: #0b53d6;
+  background: #FFFFFF;
+  border: 1px solid #D2DFED;
+  color: #345B85;
   font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -6100,20 +6316,20 @@
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.024em;
-  color: #091933;
+  color: #10243B;
   margin: 0 0 16px;
   display: flex;
   flex-direction: column;
 }
 
 .marketing-home-root .briti-cert__title-accent {
-  color: #0057ff;
+  color: #345B85;
 }
 
 .marketing-home-root .briti-cert__desc {
   font-size: clamp(0.95rem, 1.05vw, 1.04rem);
   line-height: 1.62;
-  color: #4b5b76;
+  color: #475569;
   max-width: 540px;
   margin: 0 0 26px;
 }
@@ -6128,11 +6344,11 @@
 }
 
 .marketing-home-root .briti-cert__card {
-  background: #ffffff;
-  border: 1px solid #eaeff7;
+  background: #FFFFFF;
+  border: 1px solid #D2DFED;
   border-radius: 14px;
   padding: 20px 18px 18px;
-  box-shadow: 0 4px 18px rgba(15, 29, 58, 0.04);
+  box-shadow: 0 4px 18px rgba(16, 36, 59, 0.04);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -6141,16 +6357,17 @@
 
 .marketing-home-root .briti-cert__card:hover {
   transform: translateY(-2px);
-  border-color: #cfe0fc;
-  box-shadow: 0 10px 24px rgba(15, 29, 58, 0.07);
+  border-color: #B4C8DF;
+  box-shadow: 0 10px 24px rgba(52, 91, 133, 0.1);
 }
 
 .marketing-home-root .briti-cert__card-icon {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #e7f0ff;
-  color: #0057ff;
+  background: #F5F8FC;
+  border: 1px solid #D2DFED;
+  color: #345B85;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -6161,7 +6378,7 @@
 .marketing-home-root .briti-cert__card-title {
   font-size: 0.96rem;
   font-weight: 700;
-  color: #091933;
+  color: #10243B;
   line-height: 1.3;
   margin: 0 0 8px;
 }
@@ -6169,7 +6386,7 @@
 .marketing-home-root .briti-cert__card-desc {
   font-size: 0.82rem;
   line-height: 1.54;
-  color: #52627c;
+  color: #475569;
   margin: 0;
 }
 
@@ -6184,35 +6401,35 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 13px 26px;
-  border-radius: 10px;
-  background: #003cc5 !important;
-  border: 1px solid #003cc5 !important;
-  color: #ffffff !important;
+  padding: 13px 28px;
+  border-radius: 999px;
+  background: #345B85 !important;
+  border: 1px solid #345B85 !important;
+  color: #FFFFFF !important;
   font-size: 0.94rem;
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 8px 20px rgba(0, 60, 197, 0.24);
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 20px rgba(52, 91, 133, 0.2);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .marketing-home-root .briti-cert__cta:hover {
-  background: #004be0 !important;
-  border-color: #004be0 !important;
-  color: #ffffff !important;
+  background: #28486B !important;
+  border-color: #28486B !important;
+  color: #FFFFFF !important;
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(0, 60, 197, 0.3);
+  box-shadow: 0 12px 26px rgba(52, 91, 133, 0.28);
 }
 
 /* Right Column: Classic Double-Bordered Certificate Model */
 .marketing-home-root .briti-cert__frame {
-  background: #ffffff;
+  background: #FFFFFF;
   border-radius: 6px;
   padding: clamp(12px, 1.4vw, 16px);
-  border: 1px solid #dce3ee;
+  border: 1px solid #D2DFED;
   box-shadow:
-    0 22px 48px -12px rgba(15, 32, 67, 0.12),
-    0 4px 14px rgba(15, 32, 67, 0.05);
+    0 22px 48px -12px rgba(16, 36, 59, 0.1),
+    0 4px 14px rgba(16, 36, 59, 0.05);
 }
 
 .marketing-home-root .briti-cert__outer-border {
@@ -6408,13 +6625,13 @@
 }
 
 /* ==========================================================================
-   For Startups & Founders Section (.briti-startups-section) — 100% Full Screen Width
+   For Startups & Founders Section (.briti-startups-section) — #1C2330 Theme
    ========================================================================== */
 .marketing-home-root .briti-startups-section {
   width: 100%;
   padding: clamp(52px, 5.8vw, 80px) 0;
-  background: #002b70;
-  color: #ffffff;
+  background: #1C2330 !important;
+  color: #FFFFFF;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -6438,13 +6655,13 @@
   gap: 8px;
   padding: 5px 13px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #ffffff;
+  color: #FFFFFF;
   margin-bottom: 14px;
 }
 
@@ -6452,7 +6669,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #fde047;
+  background: #CBD5E1;
 }
 
 .marketing-home-root .briti-startups__title {
@@ -6460,14 +6677,14 @@
   font-weight: 800;
   line-height: 1.18;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: #FFFFFF;
   margin: 0 0 14px;
 }
 
 .marketing-home-root .briti-startups__desc {
   font-size: 0.96rem;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.86);
   margin: 0 0 24px;
   max-width: 540px;
 }
@@ -6484,21 +6701,22 @@
   gap: 8px;
   padding: 13px 28px;
   border-radius: 999px;
-  background: #ffffff !important;
-  border: 1.5px solid #ffffff !important;
-  color: #002b70 !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #FFFFFF !important;
+  color: #1C2330 !important;
   font-size: 0.96rem;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 8px 22px rgba(0, 14, 48, 0.25);
-  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .marketing-home-root .briti-startups__cta:hover {
   transform: translateY(-2px);
-  background: #f8fafc !important;
-  color: #003594 !important;
-  box-shadow: 0 12px 26px rgba(0, 14, 48, 0.32);
+  background: #F1F5F9 !important;
+  border-color: #F1F5F9 !important;
+  color: #1C2330 !important;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.32);
 }
 
 .marketing-home-root .briti-startups__columns {
@@ -6508,16 +6726,17 @@
 }
 
 .marketing-home-root .briti-startups__card {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 14px;
   padding: 20px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
 }
 
 .marketing-home-root .briti-startups__card-title {
   font-size: 0.96rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #FFFFFF;
   margin: 0 0 14px;
   padding-bottom: 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
@@ -6546,8 +6765,8 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #ffffff;
-  color: #002b70;
+  background: #FFFFFF;
+  color: #1C2330;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -6675,8 +6894,12 @@
 }
 
 @media (max-width: 1199.98px) {
+  .marketing-home-root .briti-royal-hero__content {
+    padding: 0 12px;
+  }
+
   .marketing-home-root .briti-royal-hero__headline {
-    font-size: clamp(1.95rem, 2.9vw, 2.65rem) !important;
+    font-size: clamp(2.1rem, 3.05vw, 2.85rem) !important;
   }
 
   .marketing-home-root .briti-royal-hero__map-img {
@@ -6698,7 +6921,7 @@
   }
 
   .marketing-home-root .briti-royal-hero__top {
-    padding: clamp(16px, 2.2vw, 24px) 0 clamp(20px, 2.5vw, 28px) !important;
+    padding: clamp(22px, 3vw, 32px) 16px clamp(26px, 3.2vw, 36px) !important;
   }
 
   .marketing-home-root .briti-royal-hero__grid,
@@ -6706,35 +6929,39 @@
   .marketing-home-root .briti-cert__grid,
   .marketing-home-root .briti-startups__grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 24px;
   }
 
   .marketing-home-root .briti-royal-hero__content {
-    max-width: 660px;
+    max-width: 740px;
     margin: 0 auto;
-    text-align: left;
+    padding: 0 12px;
+    align-items: center;
+    text-align: center;
     width: 100%;
   }
 
   .marketing-home-root .briti-royal-hero__eyebrow {
-    margin-bottom: 12px;
+    margin-bottom: 24px;
   }
 
   .marketing-home-root .briti-royal-hero__headline {
-    font-size: clamp(2rem, 3.8vw, 2.6rem) !important;
-    line-height: 1.15 !important;
-    margin-bottom: 12px !important;
+    font-size: clamp(2.05rem, 4.3vw, 2.75rem) !important;
+    line-height: 1.16 !important;
+    gap: 12px;
+    margin-bottom: 22px !important;
   }
 
   .marketing-home-root .briti-royal-hero__subheadline {
-    font-size: clamp(0.94rem, 1.1vw, 1.02rem) !important;
-    line-height: 1.52 !important;
-    margin-bottom: 18px !important;
+    font-size: clamp(0.95rem, 1.15vw, 1.04rem) !important;
+    line-height: 1.7 !important;
+    margin-bottom: 26px !important;
     max-width: 560px !important;
   }
 
   .marketing-home-root .briti-royal-hero__actions {
-    gap: 12px;
+    justify-content: center;
+    gap: 16px;
   }
 
   .marketing-home-root .briti-royal-hero__btn-primary,
@@ -6799,7 +7026,7 @@
   }
 
   .marketing-home-root .briti-royal-hero__headline {
-    font-size: clamp(1.75rem, 6vw, 2.2rem) !important;
+    font-size: clamp(1.85rem, 6.2vw, 2.35rem) !important;
     line-height: 1.16 !important;
     margin-bottom: 12px !important;
   }
@@ -6902,5 +7129,384 @@
 
   .marketing-home-root .briti-royal-hero__pillar-title {
     font-size: 0.86rem;
+  }
+}
+
+/* ==========================================================================
+   Fixed Right-Side Floating WhatsApp Symbol (.briti-whatsapp-fab)
+   ========================================================================== */
+.marketing-home-root .briti-whatsapp-fab {
+  position: fixed;
+  right: clamp(16px, 2.2vw, 26px);
+  bottom: clamp(18px, 2.5vw, 28px);
+  z-index: 1035;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.24));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.marketing-home-root .briti-whatsapp-fab:hover {
+  transform: translateY(-2px) scale(1.07);
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.3));
+}
+
+.marketing-home-root .briti-whatsapp-fab:active {
+  transform: scale(0.96);
+}
+
+.marketing-home-root .briti-whatsapp-fab.is-spotlight {
+  z-index: 2060;
+  animation: britiWhatsAppBlink 0.72s ease-in-out infinite;
+}
+
+.marketing-home-root .briti-whatsapp-fab.is-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2.5px solid #25D366;
+  pointer-events: none;
+  animation: britiWhatsAppWave 1.05s ease-out infinite;
+}
+
+@keyframes britiWhatsAppBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 6px 18px rgba(37, 211, 102, 0.45));
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(1.18);
+    filter: drop-shadow(0 0 26px rgba(37, 211, 102, 0.95));
+  }
+}
+
+@keyframes britiWhatsAppWave {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .marketing-home-root .briti-whatsapp-fab {
+    right: 14px;
+    bottom: 16px;
+  }
+
+  .marketing-home-root .briti-whatsapp-fab svg {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   3-Row Survey Marquee Section (matching survey.briticana.us)
+   -------------------------------------------------------------------------- */
+
+.marketing-home-root .briti-survey-marquee-section {
+  background: #EDF2F8;
+  padding: clamp(32px, 4vw, 52px) 0;
+  color: #0f1d3d;
+}
+
+.marketing-home-root .briti-band {
+  margin-top: 36px;
+}
+
+.marketing-home-root .briti-band--first {
+  margin-top: 0;
+}
+
+.marketing-home-root .briti-band__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 0 4px;
+}
+
+.marketing-home-root .briti-band__header h3 {
+  margin: 0;
+  font-size: 12.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d9702a;
+  font-weight: 700;
+}
+
+.marketing-home-root .briti-band__header span {
+  font-size: 13px;
+  color: #5f6b80;
+}
+
+.marketing-home-root .briti-band__header b {
+  color: #0b1f47;
+}
+
+.marketing-home-root .briti-marquee {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.marketing-home-root .briti-marquee__track {
+  display: flex;
+  width: max-content;
+  gap: 14px;
+  animation: britiMarqueeScroll var(--dur, 40s) linear infinite;
+  will-change: transform;
+}
+
+.marketing-home-root .briti-marquee__group {
+  display: flex;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.marketing-home-root .briti-marquee--rev .briti-marquee__track {
+  animation-direction: reverse;
+}
+
+.marketing-home-root .briti-marquee:hover .briti-marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes britiMarqueeScroll {
+  to {
+    transform: translateX(calc(-50% - 7px));
+  }
+}
+
+/* Employer Cards */
+.marketing-home-root .briti-co {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 70px;
+  padding: 0 26px;
+  background: #ffffff;
+  border: 1px solid #e5e2da;
+  border-radius: 16px;
+  color: #7d8699;
+  flex-shrink: 0;
+}
+
+.marketing-home-root .briti-co--gray,
+.marketing-home-root .briti-uni--gray {
+  filter: grayscale(1);
+  opacity: 0.8;
+  transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
+}
+
+.marketing-home-root .briti-co--gray:hover,
+.marketing-home-root .briti-uni--gray:hover {
+  filter: none;
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.marketing-home-root .briti-co:hover {
+  color: #0b1f47;
+}
+
+.marketing-home-root .briti-co__wm {
+  font-size: 20px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.marketing-home-root .briti-co__wm--s1 {
+  font-family: Georgia, serif;
+  font-weight: 700;
+}
+
+.marketing-home-root .briti-co__wm--s2 {
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 17px;
+}
+
+.marketing-home-root .briti-co__wm--s3 {
+  font-weight: 300;
+  font-size: 22px;
+}
+
+.marketing-home-root .briti-co__wm--s4 {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  font-style: italic;
+}
+
+.marketing-home-root .briti-co__cc {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.marketing-home-root .briti-co__flag {
+  width: 18px;
+  height: 12px;
+  border-radius: 2px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px #e5e2da;
+}
+
+/* University Cards */
+.marketing-home-root .briti-uni {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px 10px 10px;
+  background: #ffffff;
+  border: 1px solid #e5e2da;
+  border-radius: 16px;
+  color: #0f1d3d;
+  flex-shrink: 0;
+}
+
+.marketing-home-root .briti-uni b {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.marketing-home-root .briti-uni__emb {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e5e2da;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.marketing-home-root .briti-uni__emb img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  display: block;
+}
+
+.marketing-home-root .briti-uni__emb img.is-loading {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.marketing-home-root .briti-uni__emb img.is-loaded {
+  opacity: 1;
+}
+
+.marketing-home-root .briti-uni__crest--placeholder {
+  width: 36px;
+  height: 42px;
+  font-size: 11px;
+}
+
+.marketing-home-root .briti-uni__crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 46px;
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #16316a, #0b1f47);
+  clip-path: polygon(50% 0, 100% 12%, 100% 62%, 50% 100%, 0 62%, 0 12%);
+  box-shadow: inset 0 -4px 0 #d9702a;
+  flex-shrink: 0;
+}
+
+/* Country Pills */
+.marketing-home-root .briti-ctry {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px 10px 12px;
+  background: #ffffff;
+  border: 1px solid #e5e2da;
+  border-radius: 16px;
+  color: #0f1d3d;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.marketing-home-root .briti-ctry:hover {
+  transform: translateY(-2px);
+}
+
+.marketing-home-root .briti-ctry b {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.marketing-home-root .briti-ctry__flag {
+  width: 40px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px #e5e2da;
+  flex-shrink: 0;
+}
+
+@media (max-width: 880px) {
+  .marketing-home-root .briti-co {
+    height: 60px;
+    padding: 0 18px;
+  }
+
+  .marketing-home-root .briti-co__wm {
+    font-size: 17px;
+  }
+
+  .marketing-home-root .briti-co__wm--s2 {
+    font-size: 15px;
+  }
+
+  .marketing-home-root .briti-co__wm--s3 {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-home-root .briti-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marketing-home-root .briti-marquee__track {
+    animation: none !important;
+  }
+
+  .marketing-home-root .briti-marquee__group[aria-hidden="true"] {
+    display: none;
   }
 }

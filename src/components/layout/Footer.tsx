@@ -81,6 +81,11 @@ export default function Footer({ settings }: FooterProps) {
                   Contact Us
                 </Link>
               </li>
+              <li>
+                <Link className="link-light link-underline-opacity-0 link-underline-opacity-100-hover" href="/faq">
+                  FAQ
+                </Link>
+              </li>
             </ul>
           </div>
           <div className="col-md-4">

@@ -4,39 +4,9 @@ import { useRef, useState } from "react";
 
 import VerificationForm from "@/components/verification/VerificationForm";
 import VerificationResult, {
-  type VerificationRecord,
   type VerificationResultState,
 } from "@/components/verification/VerificationResult";
-import { client } from "@/lib/sanity/client";
-import { isSanityConfigured } from "@/lib/sanity/isSanityConfigured";
-import { getStudentByCode } from "@/lib/sanity/queries";
-import type { Student } from "@/lib/sanity/types";
-
-function formatCompletionStatus(status: Student["completionStatus"] | string | undefined): string {
-  switch (status) {
-    case "completed":
-      return "Completed";
-    case "in-progress":
-      return "In Progress";
-    case "not-started":
-      return "Not Started";
-    default:
-      return status ? String(status) : "Completed";
-  }
-}
-
-function mapStudentToVerificationRecord(student: Student): VerificationRecord {
-  return {
-    code: student.internshipId,
-    name: student.studentName?.trim() || "Student",
-    domain: student.domain?.trim() || "—",
-    duration: student.duration?.trim() || "—",
-    region: student.region?.trim() || "—",
-    status: formatCompletionStatus(student.completionStatus),
-    certificateIssued: Boolean(student.certificateIssued),
-    mentorEvaluation: student.mentorEvaluation?.trim() || "—",
-  };
-}
+import type { VerifyCertificateApiResponse } from "@/lib/certificates/types";
 
 export default function VerificationLookup() {
   const [code, setCode] = useState("");
@@ -52,14 +22,9 @@ export default function VerificationLookup() {
 
     const trimmed = code.trim();
     if (!trimmed) {
-      setResult({ status: "not-found", code: "" });
-      return;
-    }
-
-    if (!isSanityConfigured()) {
       setResult({
-        status: "error",
-        message: "Verification service is not configured.",
+        status: "invalid",
+        message: "Please enter a Student ID or Certificate ID.",
       });
       return;
     }
@@ -68,23 +33,72 @@ export default function VerificationLookup() {
     setResult({ status: "loading" });
 
     try {
-      const student = await client
-        .withConfig({ useCdn: false })
-        .fetch<Student | null>(getStudentByCode, { code: trimmed });
+      const response = await fetch("/api/certificates/verify", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ id: trimmed }),
+      });
 
-      if (student && student.internshipId) {
+      let data: VerifyCertificateApiResponse | null = null;
+      try {
+        data = (await response.json()) as VerifyCertificateApiResponse;
+      } catch {
+        data = null;
+      }
+
+      if (response.ok && data && data.ok) {
+        if (data.status === "verified") {
+          setResult({
+            status: "verified",
+            matchedBy: data.matchedBy,
+            records: data.records,
+          });
+          return;
+        }
+
         setResult({
-          status: "found",
-          record: mapStudentToVerificationRecord(student),
+          status: "status-issue",
+          matchedBy: data.matchedBy,
+          records: data.records,
         });
         return;
       }
 
-      setResult({ status: "not-found", code: trimmed });
+      if (data && !data.ok) {
+        if (data.status === "not_found") {
+          setResult({ status: "not-found" });
+          return;
+        }
+        if (data.status === "invalid_input") {
+          setResult({ status: "invalid", message: data.message });
+          return;
+        }
+        if (data.status === "duplicate_certificate_id") {
+          setResult({ status: "duplicate", message: data.message });
+          return;
+        }
+        if (data.status === "rate_limited") {
+          setResult({
+            status: "error",
+            title: "Too Many Requests",
+            message: data.message,
+          });
+          return;
+        }
+      }
+
+      setResult({
+        status: "error",
+        title: "Verification Temporarily Unavailable",
+        message: "Please try again shortly.",
+      });
     } catch {
       setResult({
         status: "error",
-        message: "Unable to connect to the verification service. Please try again shortly.",
+        title: "Verification Temporarily Unavailable",
+        message: "Please try again shortly.",
       });
     } finally {
       inFlightRef.current = false;

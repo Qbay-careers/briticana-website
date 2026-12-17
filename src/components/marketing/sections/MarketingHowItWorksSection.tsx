@@ -1,5 +1,3 @@
-import { marketingImage } from "@/components/marketing/marketingAssetPaths";
-
 type Phase = {
   num: string;
   title: string;
@@ -73,35 +71,16 @@ export default function MarketingHowItWorksSection() {
   return (
     <div className="how-it-works-area marketing-home-section-y">
       <div className="container mw-1345">
-        <div className="section-title text-center mx-auto" style={{ maxWidth: "680px" }}>
+        <div className="section-title text-center mx-auto briti-how-header">
           <div className="position-relative z-1">
-            <p className="small fw-semibold text-secondary text-uppercase mb-2" style={{ letterSpacing: "0.06em" }}>
+            <p className="briti-how-header__eyebrow text-uppercase mb-2">
               How Briticana works
             </p>
-            <h2>
+            <h2 className="briti-how-header__title">
               A simple yet powerful <span>learning journey</span>
             </h2>
-            <img
-              src={marketingImage("title-shape.webp")}
-              className="d-none d-lg-inline-block"
-              alt="Decorative title underline"
-              loading="lazy"
-              decoding="async"
-              width={160}
-              height={14}
-            />
-            <img
-              src={marketingImage("shape4.webp")}
-              className="d-none d-lg-inline-block position-absolute top-0"
-              style={{ right: "-40px" }}
-              alt="Decorative accent shape"
-              loading="lazy"
-              decoding="async"
-              width={38}
-              height={38}
-            />
           </div>
-          <p className="text-secondary mt-3 mb-0">
+          <p className="briti-how-header__subtitle text-secondary mb-0">
             Our practical process model simulates how modern startup teams operate — guiding you from onboarding all
             the way to a career-ready portfolio.
           </p>

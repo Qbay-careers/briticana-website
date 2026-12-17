@@ -1,542 +1,647 @@
 /* ==========================================================================
-   Briticana 3D Robot Hand-Pulled Poster Reveal System (Tough Effort & Slow Glide)
-   Kinematics & Staging Architecture:
-   1. Zero Running / Zero Walking across screen!
-      - Robot stays firmly in its position beside Africa ("robo ivide ninn")
-   2. Scene 1 (0.0s – 2.6s): Pulling with Hands & Tough Exertion Expression
-      - Straining determined cyan eyes on visor
-      - Leaning backward with physical force & micro-tension tremor
-      - Clenching left edge of poster with hands (fist overlay z-index: 30)
-      - Poster glides in SLOWLY from the right ("poster melle verunnu")
-   3. Settled (2.6s+): Robot stands proud beside poster with smiling cyan eye blink
+   Briticana Skill Match — 3-Stage Sequential Launch Popup & Spotlight
    ========================================================================== */
 
-/* Full Hero Animation Stage Container */
+:root {
+  --bg: #0a1020;
+  --ink: #ffffff;
+  --accent: #38bdf8;
+  --paper: #020b2a;
+}
+
+/* ── Hide stage synchronously on repeat visits once dismissed ── */
+html.briti-poster-dismissed .briti-cinematic-stage {
+  display: none !important;
+}
+
+/* ── Full Viewport Blur Overlay Backdrop ── */
 .briti-cinematic-stage {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2050;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  pointer-events: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  opacity: 1;
+}
+
+.briti-cinematic-stage::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(6, 15, 38, 0.92) 0%,
+    rgba(2, 7, 20, 0.97) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  opacity: 1;
   pointer-events: none;
-  z-index: 25;
-  overflow: visible;
-  transform: translate3d(0, 0, 0);
-  transition: opacity 0.3s ease;
+  transition:
+    background 0.45s ease,
+    backdrop-filter 0.45s ease,
+    -webkit-backdrop-filter 0.45s ease,
+    opacity 0.35s ease;
 }
 
 .briti-cinematic-stage.is-closing {
-  animation: britiCinematicDismiss 0.32s cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
 }
 
-@keyframes britiCinematicDismiss {
+.briti-cinematic-stage.is-closing::before {
+  animation: britiBackdropFadeOut 0.3s 0.08s ease-in forwards;
+}
+
+.briti-cinematic-stage.is-blur-handoff::before,
+.briti-cinematic-stage.is-spotlight::before {
+  background: rgba(8, 22, 52, 0.34);
+  backdrop-filter: blur(11px);
+  -webkit-backdrop-filter: blur(11px);
+}
+
+.briti-cinematic-stage.is-spotlight {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.briti-cinematic-stage.is-spotlight.is-spotlight-exiting {
+  pointer-events: none;
+}
+
+.briti-cinematic-stage.is-spotlight.is-spotlight-exiting::before {
+  animation: britiBackdropFadeOut 0.45s ease-out forwards;
+}
+
+@keyframes britiBackdropFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ── Stage 1: Modern SaaS Promotional Card (Full Final Dimensions From Start) ── */
+.briti-launch-card {
+  position: relative;
+  z-index: 10;
+  width: min(368px, 92vw);
+  min-height: 472px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 22%, #0c2368 0%, #020b2a 76%);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.62),
+    0 0 32px rgba(56, 189, 248, 0.16),
+    inset 0 1px 0 rgba(186, 230, 253, 0.14);
+  padding: 28px 24px 24px;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--ink);
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.92);
+  will-change: opacity, transform;
+}
+
+.briti-launch-card.is-open {
+  animation: britiCardEntrance 450ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.briti-launch-card.is-closing {
+  animation: britiCardExit 280ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes britiCardEntrance {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes britiCardExit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.95);
+  }
+}
+
+/* ── Close Button (Immediately Visible & Functional When Card Appears) ── */
+.briti-launch-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(15, 36, 92, 0.85);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  color: #e0f2fe;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.briti-launch-close:hover {
+  background: rgba(29, 78, 216, 0.6);
+  border-color: rgba(125, 211, 252, 0.6);
+  color: #ffffff;
+}
+
+.briti-launch-close:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+/* ── Card Content Layout (Fixed Slots Prevent Layout Shift) ── */
+.briti-launch-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Initial Hidden State for Stage 2 Sequential Reveal */
+.briti-launch-logo,
+.briti-launch-tag,
+.briti-launch-big,
+.briti-launch-dom,
+.briti-launch-title,
+.briti-launch-desc,
+.briti-launch-pill,
+.briti-launch-cta,
+.briti-launch-free {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.briti-launch-cta {
+  pointer-events: none;
+}
+
+/* ── Stage 2: Exact Sequential Choreography (450ms -> 1700ms) ── */
+.briti-launch-card.is-open .briti-launch-logo {
+  animation: britiLogoReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) 450ms forwards;
+}
+
+.briti-launch-card.is-open .briti-launch-tag {
+  animation: britiFadeSlideUp 320ms cubic-bezier(0.22, 1, 0.36, 1) 600ms forwards;
+}
+
+.briti-launch-card.is-open .briti-launch-big {
+  animation: britiNumberReveal 340ms cubic-bezier(0.22, 1, 0.36, 1) 750ms forwards;
+}
+
+.briti-launch-card.is-open .briti-launch-dom {
+  animation: britiFadeIn 300ms ease-out 950ms forwards;
+}
+
+.briti-launch-card.is-open .briti-launch-title {
+  animation: britiFadeSlideUp 360ms cubic-bezier(0.22, 1, 0.36, 1) 1100ms forwards;
+}
+
+.briti-launch-card.is-open .briti-launch-desc {
+  animation: britiFadeIn 340ms ease-out 1250ms forwards;
+}
+
+.briti-launch-card.is-open .briti-launch-pill {
+  animation: britiFadeSlideUp 320ms cubic-bezier(0.22, 1, 0.36, 1) 1400ms forwards;
+}
+
+.briti-launch-card.is-open .briti-launch-cta {
+  animation: britiCtaReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) 1550ms forwards;
+}
+
+.briti-launch-card.is-open .briti-launch-free {
+  animation: britiFadeIn 320ms ease-out 1700ms forwards;
+}
+
+/* ── Keyframes ── */
+@keyframes britiLogoReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes britiNumberReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes britiFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes britiFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes britiCtaReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+    pointer-events: none;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+}
+
+/* ── Element Styling ── */
+.briti-launch-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+}
+
+.briti-launch-logo img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  display: block;
+}
+
+.briti-launch-tag {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #7dd3fc;
+  font-weight: 700;
+  background: #0a2670;
+  border: 1px solid #1e40af;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.briti-launch-big {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  min-width: 96px;
+}
+
+/* Stage 3: Subtle cyan glow behind 39 */
+.briti-launch-big__glow {
+  position: absolute;
+  inset: -6px -18px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.32) 0%, rgba(56, 189, 248, 0) 72%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.briti-launch-big__num {
+  position: relative;
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+}
+
+.briti-launch-dom {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #7dd3fc;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.briti-launch-title {
+  font-size: 19px;
+  line-height: 1.28;
+  margin: 12px 0 8px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.briti-launch-title span {
+  color: var(--accent);
+}
+
+.briti-launch-desc {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #cbd5e1;
+  margin: 0 0 14px;
+  max-width: 290px;
+}
+
+.briti-launch-pill {
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #1e40af;
+  background: #0a2670;
+  padding: 5px 14px;
+  border-radius: 999px;
+  color: #ffffff;
+}
+
+/* CTA Button + Single Soft Light Sweep */
+.briti-launch-cta {
+  position: relative;
+  overflow: hidden;
+  margin-top: 16px;
+  width: 100%;
+  background: #ffffff;
+  color: #0a2f8a;
+  font-weight: 700;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 8px 10px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-sizing: border-box;
+}
+
+.briti-launch-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(56, 189, 248, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+
+/* Stage 3: Single soft light sweep across CTA button after it appears */
+.briti-launch-card.is-open .briti-launch-cta::after {
+  animation: britiCtaSweep 750ms ease-out 1950ms 1 forwards;
+}
+
+@keyframes britiCtaSweep {
+  from {
+    left: -120%;
+  }
+  to {
+    left: 160%;
+  }
+}
+
+.briti-launch-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(56, 189, 248, 0.35);
+}
+
+.briti-launch-cta:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+.briti-launch-cta i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1d4ed8;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 16px;
+  font-weight: bold;
+  flex-shrink: 0;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.briti-launch-cta:hover i {
+  transform: translateX(2px);
+  background: #0284c7;
+}
+
+.briti-launch-free {
+  font-size: 11px;
+  color: #bae6fd;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* ── Post-Cancel WhatsApp Spotlight Callout Card ── */
+.briti-wa-prompt {
+  position: fixed;
+  right: clamp(78px, calc(2.2vw + 64px), 92px);
+  bottom: clamp(20px, 2.5vw, 28px);
+  z-index: 2055;
+  max-width: min(310px, calc(100vw - 104px));
+  padding: 15px 18px;
+  border-radius: 16px;
+  border: 1px solid #d2dfed;
+  background: #ffffff;
+  box-shadow:
+    0 20px 44px rgba(8, 22, 52, 0.28),
+    0 4px 12px rgba(8, 22, 52, 0.12);
+  text-align: left;
+  cursor: pointer;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  animation: britiWaPromptIn 0.38s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+}
+
+.briti-wa-prompt::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  bottom: 20px;
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  border-right: 1px solid #d2dfed;
+  border-bottom: 1px solid #d2dfed;
+  transform: rotate(-45deg);
+}
+
+.briti-wa-prompt.is-exiting {
+  animation: britiWaPromptOut 0.38s ease-in forwards;
+  pointer-events: none;
+}
+
+.briti-wa-prompt__question {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #082650;
+}
+
+.briti-wa-prompt__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(37, 211, 102, 0.14);
+  color: #15803d;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.briti-wa-prompt__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #25d366;
+  animation: britiWaDotBlink 0.72s ease-in-out infinite;
+}
+
+@keyframes britiWaPromptIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(14px, 8px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes britiWaPromptOut {
   0% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
   100% {
     opacity: 0;
-    transform: translate3d(20px, 0, 0) scale(0.96);
+    transform: translate3d(8px, 6px, 0) scale(0.95);
   }
 }
 
-/* --------------------------------------------------------------------------
-   Articulated 3D Robot Character Actor Wrap (Facing Right)
-   - Stays planted in this exact position ("robo ivide ninn")
-   -------------------------------------------------------------------------- */
-.briti-robot-actor-wrap {
-  position: absolute;
-  bottom: 84px;
-  right: 236px;
-  width: 154px;
-  height: 154px;
-  pointer-events: none;
-  z-index: 25;
-  perspective: 1000px;
-  transform: translate3d(0, 0, 0);
-  will-change: transform, opacity;
-}
-
-/* Dedicated Fist Overlay Wrap: Layered ON TOP of Poster at z-index: 30 */
-.briti-robot-actor-wrap--fist-overlay {
-  z-index: 30;
-  display: none;
-}
-
-.briti-robot-actor-wrap--fist-overlay .briti-robot-part-img {
-  filter: none;
-}
-
-/* Rig Container */
-.briti-robot-rig {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transform-origin: 50% 95%;
-}
-
-/* Layer Base Styles */
-.briti-robot-layer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  will-change: transform, opacity;
-  transform-style: preserve-3d;
-  transition: opacity 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.briti-robot-part-img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  user-select: none;
-  -webkit-user-drag: none;
-  object-fit: contain;
-  filter: drop-shadow(0 10px 22px rgba(0, 18, 54, 0.42));
-}
-
-/* Natural Eye Blink Overlay: Blinks cyan eyes periodically in Hero Pose */
-.briti-robot-eye-blink-overlay {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  user-select: none;
-  -webkit-user-drag: none;
-  object-fit: contain;
-  pointer-events: none;
-  z-index: 5;
-  animation: britiEyeBlinkCycle 3.4s ease-in-out infinite;
-}
-
-@keyframes britiEyeBlinkCycle {
-  0%, 93% {
-    opacity: 0;
-    visibility: hidden;
-  }
-  94%, 97% {
-    opacity: 1;
-    visibility: visible;
-  }
-  98%, 100% {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-/* Dynamic Ambient Contact Ground Shadow */
-.briti-robot-contact-shadow {
-  position: absolute;
-  bottom: 2px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 72%;
-  height: 13px;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 50% 50%,
-    rgba(0, 16, 48, 0.6) 0%,
-    rgba(0, 16, 48, 0.22) 58%,
-    transparent 80%
-  );
-  filter: blur(2.5px);
-  pointer-events: none;
-  z-index: 0;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-/* ==========================================================================
-   SCENE 1: Robot Pulls With Hands & Tough Expression ("poster melle verunnu")
-   - Stands in place beside Africa (NO RUNNING / NO WALKING)
-   - Both hands pull with tough determined cyan eyes on visor
-   - Physical backward lean & heavy tension micro-tremor
-   - Poster slowly glides in from right (2.6s)
-   ========================================================================== */
-.briti-cinematic-stage.is-scene1_pulling .briti-robot-layer--pull {
-  opacity: 1;
-  visibility: visible;
-  animation:
-    britiTuffPullEffort 2.6s cubic-bezier(0.2, 0.85, 0.35, 1) forwards,
-    britiTuffTensionShake 0.08s infinite alternate;
-}
-
-@keyframes britiTuffPullEffort {
-  0% {
-    transform: rotate(0deg) translateY(0);
-  }
-  15% {
-    transform: rotate(-7deg) translateY(2.5px);
-  }
-  75% {
-    transform: rotate(-8deg) translateY(3px);
-  }
-  90% {
-    transform: rotate(-3deg) translateY(1px);
-  }
+@keyframes britiWaDotBlink {
+  0%,
   100% {
-    transform: rotate(0deg) translateY(0);
-  }
-}
-
-@keyframes britiTuffTensionShake {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(0.8px, -0.6px, 0);
-  }
-}
-
-.briti-cinematic-stage.is-scene1_pulling .briti-robot-layer--hero {
-  opacity: 0;
-  visibility: hidden;
-}
-
-/* Front Fist Overlay: Active at z-index: 30 during pull, clamping poster edge! */
-.briti-cinematic-stage.is-scene1_pulling .briti-robot-actor-wrap--fist-overlay {
-  display: block;
-}
-
-.briti-cinematic-stage.is-scene1_pulling .briti-robot-actor-wrap--fist-overlay .briti-robot-layer--pull {
-  opacity: 1;
-  visibility: visible;
-  animation:
-    britiTuffPullEffort 2.6s cubic-bezier(0.2, 0.85, 0.35, 1) forwards,
-    britiTuffTensionShake 0.08s infinite alternate;
-}
-
-/* Poster Slowly Glides in from Right Edge ("poster melle verunnu") */
-.briti-cinematic-stage.is-scene1_pulling .briti-promo-poster-card {
-  opacity: 1;
-  animation: britiPosterGlideSlow 2.6s cubic-bezier(0.18, 0.88, 0.28, 1) forwards;
-}
-
-@keyframes britiPosterGlideSlow {
-  0% {
-    transform: translate3d(240px, 0, 0) rotate(-1.5deg);
-    opacity: 0.9;
-  }
-  20% {
-    transform: translate3d(180px, 0, 0) rotate(-1.2deg);
     opacity: 1;
+    transform: scale(1);
   }
   50% {
-    transform: translate3d(95px, 0, 0) rotate(-0.8deg);
-    opacity: 1;
-  }
-  78% {
-    transform: translate3d(25px, 0, 0) rotate(-0.3deg);
-    opacity: 1;
-  }
-  92% {
-    transform: translate3d(4px, 0, 0) rotate(0.1deg);
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-    opacity: 1;
+    opacity: 0.35;
+    transform: scale(1.3);
   }
 }
 
-/* ==========================================================================
-   SETTLED STATE (2.6s+): Robot Leaning on Poster with Mass Attitude & Swagger
-   - "last ulle pose poster chari nilkunna oru attitude venm mass nirtham"
-   - Physically leans against the left border of the poster card
-   - Cocked elbow rests right on the poster frame
-   - Cool aviator shades with neon cyan glow, confident smirk & glint
-   - Stays permanently visible and interactive!
-   ========================================================================== */
-.briti-cinematic-stage.is-settled .briti-robot-actor-wrap {
-  transform: translate3d(22px, 0, 0) rotate(3deg);
-  transform-origin: 32% 95%;
-  opacity: 1;
-  z-index: 28; /* Leaning elbow rests in front of poster left border! */
-  transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.briti-cinematic-stage.is-settled .briti-robot-layer--hero {
-  opacity: 1;
-  visibility: visible;
-  animation: britiHeroIdleBreathing 3.6s ease-in-out infinite;
-}
-
-@keyframes britiHeroIdleBreathing {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-2.8px) rotate(-0.4deg);
-  }
-}
-
-.briti-cinematic-stage.is-settled .briti-robot-layer--pull {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.briti-cinematic-stage.is-settled .briti-robot-actor-wrap--fist-overlay {
-  display: none !important;
-}
-
-.briti-cinematic-stage.is-settled .briti-robot-contact-shadow {
-  transform: translateX(calc(-50% + 10px)) scale(1.05);
-  opacity: 0.62;
-}
-
-/* --------------------------------------------------------------------------
-   3D Promotional Poster Card
-   -------------------------------------------------------------------------- */
-.briti-promo-poster-card {
-  position: absolute;
-  bottom: 92px;
-  right: 28px;
-  width: 206px;
-  max-width: calc(100% - 24px);
-  border-radius: 20px;
-  overflow: visible;
-  background: #001f4d;
-  border: 1.5px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    0 20px 46px -10px rgba(0, 24, 72, 0.52),
-    0 6px 18px rgba(0, 24, 72, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
-  line-height: 0;
-  will-change: transform, opacity;
-  z-index: 26;
-  pointer-events: auto;
-}
-
-.briti-promo-poster-card:hover {
-  transform: translateY(-4px) scale(1.015);
-  box-shadow:
-    0 28px 56px -12px rgba(0, 24, 72, 0.62),
-    0 10px 24px rgba(0, 24, 72, 0.32);
-}
-
-/* Settled: Poster in Resting Frame */
-.briti-cinematic-stage.is-settled .briti-promo-poster-card {
-  transform: translate3d(0, 0, 0);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-/* Poster Link & Image */
-.briti-promo-poster-link {
-  position: relative;
-  display: block;
-  text-decoration: none !important;
-  line-height: 0;
-  cursor: pointer;
-  border-radius: 19px;
-  overflow: hidden;
-}
-
-.briti-promo-poster-img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 576 / 1024;
-  display: block;
-  object-fit: cover;
-  border-radius: 19px;
-  -webkit-user-drag: none;
-  user-select: none;
-}
-
-/* Metallic Light Sheen Sweep across poster on settle */
-.briti-poster-shimmer-sweep {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  background: linear-gradient(
-    108deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0) 38%,
-    rgba(255, 255, 255, 0.45) 50%,
-    rgba(255, 255, 255, 0) 62%,
-    transparent 80%
-  );
-  transform: translateX(-150%);
-  z-index: 5;
-}
-
-.briti-cinematic-stage.is-settled .briti-poster-shimmer-sweep {
-  animation: britiPosterShimmer 0.9s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-}
-
-@keyframes britiPosterShimmer {
-  0% {
-    transform: translateX(-150%);
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateX(150%);
-    opacity: 0;
-  }
-}
-
-/* Poster Flyer Close Button */
-.briti-promo-flyer__close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(0, 16, 48, 0.65);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 15;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  padding: 0;
-}
-
-.briti-promo-flyer__close:hover {
-  background: rgba(239, 68, 68, 0.88);
-  border-color: rgba(239, 68, 68, 1);
-  transform: scale(1.08) rotate(90deg);
-}
-
-/* ==========================================================================
-   Responsive Viewport Adaptations (iPad / Tablet & Mobile)
-   ========================================================================== */
-
-/* iPad / Tablet (768px – 1024px) */
-@media (max-width: 1024px) {
-  .briti-promo-poster-card {
-    width: 168px;
-    bottom: 96px;
-    right: 20px;
-  }
-
-  .briti-robot-actor-wrap {
-    width: 136px;
-    height: 136px;
-    bottom: 90px;
-    right: 194px;
-  }
-
-  .briti-cinematic-stage.is-settled .briti-robot-actor-wrap {
-    transform: translate3d(18px, 0, 0) rotate(3deg);
-  }
-}
-
-/* Tablets Portrait (768px - 991.98px) */
-@media (max-width: 991.98px) {
-  .briti-promo-poster-card {
-    width: 160px;
-    bottom: 92px;
-    right: 16px;
-  }
-
-  .briti-robot-actor-wrap {
-    width: 130px;
-    height: 130px;
-    bottom: 86px;
-    right: 182px;
-  }
-
-  .briti-cinematic-stage.is-settled .briti-robot-actor-wrap {
-    transform: translate3d(16px, 0, 0) rotate(3deg);
-  }
-}
-
-/* Mobile Landscape & Large Phones (576px – 767.98px) */
-@media (max-width: 767.98px) {
-  .briti-promo-poster-card {
-    width: 136px;
-    bottom: 155px;
-    right: 12px;
-  }
-
-  .briti-robot-actor-wrap {
-    width: 108px;
-    height: 108px;
-    bottom: 150px;
-    right: 154px;
-  }
-
-  .briti-cinematic-stage.is-settled .briti-robot-actor-wrap {
-    transform: translate3d(14px, 0, 0) rotate(3deg);
-  }
-}
-
-/* Standard Mobile Phones (< 576px) */
 @media (max-width: 575.98px) {
-  .briti-promo-poster-card {
-    width: 120px;
-    bottom: 148px;
-    right: 8px;
-    border-radius: 14px;
+  .briti-launch-card {
+    width: min(344px, 94vw);
+    min-height: 448px;
+    padding: 24px 18px 20px;
   }
 
-  .briti-promo-poster-link,
-  .briti-promo-poster-img {
-    border-radius: 13px;
+  .briti-launch-big__num {
+    font-size: 48px;
   }
 
-  .briti-robot-actor-wrap {
-    width: 96px;
-    height: 96px;
-    bottom: 144px;
-    right: 132px;
+  .briti-launch-title {
+    font-size: 18px;
   }
 
-  .briti-cinematic-stage.is-settled .briti-robot-actor-wrap {
-    transform: translate3d(12px, 0, 0) rotate(3deg);
+  .briti-wa-prompt {
+    right: 14px;
+    bottom: 74px;
+    max-width: min(286px, calc(100vw - 28px));
   }
 
-  .briti-promo-flyer__close {
-    width: 24px;
-    height: 24px;
-    top: 6px;
-    right: 6px;
-  }
-
-  .briti-promo-flyer__close svg {
-    width: 12px;
-    height: 12px;
-  }
-}
-
-/* Compact Mobile Phones (< 380px) */
-@media (max-width: 379.98px) {
-  .briti-promo-poster-card {
-    width: 108px;
-    bottom: 144px;
-    right: 6px;
-  }
-
-  .briti-robot-actor-wrap {
-    width: 86px;
-    height: 86px;
-    bottom: 140px;
-    right: 118px;
-  }
-
-  .briti-cinematic-stage.is-settled .briti-robot-actor-wrap {
-    transform: translate3d(10px, 0, 0) rotate(3deg);
+  .briti-wa-prompt::after {
+    right: 16px;
+    bottom: -7px;
+    transform: rotate(45deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .briti-cinematic-stage,
-  .briti-promo-poster-card,
-  .briti-robot-actor-wrap,
-  .briti-robot-layer {
+  .briti-launch-card,
+  .briti-launch-card.is-open,
+  .briti-launch-logo,
+  .briti-launch-tag,
+  .briti-launch-big,
+  .briti-launch-dom,
+  .briti-launch-title,
+  .briti-launch-desc,
+  .briti-launch-pill,
+  .briti-launch-cta,
+  .briti-launch-free {
     animation: none !important;
-    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .briti-launch-cta {
+    pointer-events: auto !important;
+  }
+
+  .briti-launch-card.is-open .briti-launch-cta::after {
+    animation: none !important;
+  }
+
+  .briti-wa-prompt,
+  .briti-wa-prompt.is-exiting,
+  .briti-cinematic-stage.is-closing::before,
+  .briti-cinematic-stage.is-spotlight.is-spotlight-exiting::before {
+    animation-duration: 0.01s;
   }
 }
