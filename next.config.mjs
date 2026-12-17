@@ -2,6 +2,13 @@
 const nextConfig = {
   compress: true,
   poweredByHeader: false,
+  webpack(config, { dev }) {
+    if (dev) {
+      // Avoid Windows PackFileCacheStrategy ENOENT atomic-rename races during rapid dev rebuilds
+      config.cache = { type: "memory" };
+    }
+    return config;
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

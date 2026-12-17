@@ -1,6 +1,13 @@
+"use client";
+
+import { useState } from "react";
+
 import { marketingImage } from "@/components/marketing/marketingAssetPaths";
+import { BRITICANA_FAQ_ITEMS } from "@/lib/faqData";
 
 export default function MarketingFaqSection() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
   return (
     <div className="faq-area marketing-home-section-y">
       <div className="container mw-1345">
@@ -26,107 +33,35 @@ export default function MarketingFaqSection() {
           </div>
           <div className="col-lg-7">
             <div className="accordion faq-wrap" id="accordionExample">
-              <div className="accordion-item active">
-                <h2 className="accordion-header">
-                  <button
-                    className="accordion-button"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#collapseOne"
-                    aria-expanded="true"
-                    aria-controls="collapseOne"
+              {BRITICANA_FAQ_ITEMS.map((item, idx) => {
+                const isOpen = openIndex === idx;
+                return (
+                  <div
+                    key={item.id}
+                    className={`accordion-item${isOpen ? " active" : ""}`}
                   >
-                    Is this a traditional internship?
-                  </button>
-                </h2>
-                <div id="collapseOne" className="accordion-collapse collapse show" data-bs-parent="#accordionExample">
-                  <div className="accordion-body">
-                    <p>
-                      No. Briticana is a structured project-based experience platform focused on practical learning and
-                      execution.
-                    </p>
+                    <h2 className="accordion-header">
+                      <button
+                        className={`accordion-button${isOpen ? "" : " collapsed"}`}
+                        type="button"
+                        onClick={() => setOpenIndex(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                        aria-controls={item.id}
+                      >
+                        {item.question}
+                      </button>
+                    </h2>
+                    <div
+                      id={item.id}
+                      className={`accordion-collapse collapse${isOpen ? " show" : ""}`}
+                    >
+                      <div className="accordion-body">
+                        <p>{item.answer}</p>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-              <div className="accordion-item">
-                <h2 className="accordion-header">
-                  <button
-                    className="accordion-button collapsed"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#collapseTwo"
-                    aria-expanded="false"
-                    aria-controls="collapseTwo"
-                  >
-                    Will I work on real projects?
-                  </button>
-                </h2>
-                <div id="collapseTwo" className="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                  <div className="accordion-body">
-                    <p>Yes. Participants work on startup-style real-world projects in mentored teams.</p>
-                  </div>
-                </div>
-              </div>
-              <div className="accordion-item">
-                <h2 className="accordion-header">
-                  <button
-                    className="accordion-button collapsed"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#collapseThree"
-                    aria-expanded="false"
-                    aria-controls="collapseThree"
-                  >
-                    Do I need prior experience?
-                  </button>
-                </h2>
-                <div id="collapseThree" className="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                  <div className="accordion-body">
-                    <p>No. Programs are designed for beginners as well as intermediate learners.</p>
-                  </div>
-                </div>
-              </div>
-              <div className="accordion-item">
-                <h2 className="accordion-header">
-                  <button
-                    className="accordion-button collapsed"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#collapseFour"
-                    aria-expanded="false"
-                    aria-controls="collapseFour"
-                  >
-                    Do you provide certificates?
-                  </button>
-                </h2>
-                <div id="collapseFour" className="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                  <div className="accordion-body">
-                    <p>Yes. Participants receive a Briticana Experience Certificate after successful completion.</p>
-                  </div>
-                </div>
-              </div>
-              <div className="accordion-item">
-                <h2 className="accordion-header">
-                  <button
-                    className="accordion-button collapsed"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#collapseFive"
-                    aria-expanded="false"
-                    aria-controls="collapseFive"
-                  >
-                    Do you guarantee jobs?
-                  </button>
-                </h2>
-                <div id="collapseFive" className="accordion-collapse collapse" data-bs-parent="#accordionExample">
-                  <div className="accordion-body">
-                    <p>
-                      We do not guarantee jobs, but we help participants become industry-ready through practical
-                      experience and portfolio development.
-                    </p>
-                  </div>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </div>
         </div>

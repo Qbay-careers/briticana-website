@@ -1,4 +1,6 @@
 import type { HomeHeroData } from "@/components/marketing/homeHero";
+import FloatingWhatsAppButton from "@/components/marketing/FloatingWhatsAppButton";
+import HomeInternshipPopup from "@/components/marketing/HomeInternshipPopup";
 import MarketingHomeSections from "@/components/marketing/MarketingHomeSections";
 import MarketingNav from "@/components/marketing/MarketingNav";
 import type { Internship, InternshipDomainDoc, SiteSettings, Testimonial } from "@/lib/sanity/types";
@@ -22,6 +24,8 @@ export default function MarketingPageShell({
 }: MarketingPageShellProps) {
   return (
     <div className="marketing-home-root">
+      {/* First on initial visit: Poster roll-down stage covers immediately from SSR, revealing crisp hero once dismissed */}
+      <HomeInternshipPopup />
       <MarketingNav settings={siteSettings} />
       <MarketingHomeSections
         homeHero={homeHero}
@@ -30,6 +34,7 @@ export default function MarketingPageShell({
         testimonials={testimonials}
         siteSettings={siteSettings}
       />
+      <FloatingWhatsAppButton settings={siteSettings} />
     </div>
   );
 }

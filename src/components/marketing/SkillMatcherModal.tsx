@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 
+import "@/styles/skill-matcher-modal.css";
+
 import {
   GOOGLE_INTERNSHIP_ROLES,
   GOOGLE_SPREADSHEET_ID,

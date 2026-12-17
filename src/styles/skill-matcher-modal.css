@@ -5,8 +5,14 @@
 
 /* ── 1. Interactive Skill Match Poster Card (Frosted Royal Sapphire & Sky Cyan — Hero Matched) ── */
 .briti-promo-poster-card.briti-promo-poster-card--skill-match {
-  width: 278px !important;
-  max-width: calc(100vw - 24px) !important;
+  width: 320px !important;
+  max-width: min(92vw, 340px) !important;
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  margin: auto !important;
   padding: 0 !important;
   background:
     radial-gradient(125% 70% at 50% -10%, rgba(118, 202, 249, 0.44) 0%, rgba(26, 120, 232, 0.24) 44%, transparent 74%),
@@ -22,7 +28,7 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
     inset 0 -1px 0 rgba(118, 202, 249, 0.16) !important;
   line-height: normal !important;
-  overflow: hidden !important;
+  overflow: visible !important;
   cursor: pointer;
 }
 
@@ -54,12 +60,13 @@
 .briti-skill-poster-top-bar {
   position: absolute;
   top: 0;
-  left: 16%;
-  right: 16%;
+  left: 14%;
+  right: 14%;
   height: 3px;
   border-radius: 0 0 99px 99px;
-  background: linear-gradient(90deg, transparent 0%, #76caf9 30%, #ffffff 50%, #76caf9 70%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, #38bdf8 25%, #ffffff 50%, #38bdf8 75%, transparent 100%);
   opacity: 0.95;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
   pointer-events: none;
 }
 
@@ -67,10 +74,10 @@
 .briti-skill-poster-mesh {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(186, 230, 253, 0.2) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(186, 230, 253, 0.22) 1.2px, transparent 1.2px);
   background-size: 16px 16px;
-  -webkit-mask-image: radial-gradient(ellipse 95% 58% at 50% 18%, #000 0%, transparent 82%);
-  mask-image: radial-gradient(ellipse 95% 58% at 50% 18%, #000 0%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 95% 62% at 50% 20%, #000 0%, transparent 85%);
+  mask-image: radial-gradient(ellipse 95% 62% at 50% 20%, #000 0%, transparent 85%);
   pointer-events: none;
   z-index: 0;
 }
@@ -83,17 +90,18 @@
   text-align: center;
   width: 100%;
   box-sizing: border-box;
-  padding: 24px 16px 18px;
+  padding: 22px 18px 18px;
   border: none;
   background: transparent;
   color: #ffffff;
   cursor: pointer;
-  gap: 10px;
+  gap: 9px;
   z-index: 2;
+  overflow: visible !important;
 }
 
 .briti-skill-poster-trigger:focus-visible {
-  outline: 2px solid #76caf9;
+  outline: 2px solid #38bdf8;
   outline-offset: -3px;
   border-radius: 22px;
 }
@@ -104,27 +112,27 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 5px;
-  border-radius: 20px;
-  background: rgba(118, 202, 249, 0.14);
-  border: 1px solid rgba(186, 230, 253, 0.34);
-  box-shadow: 0 0 28px rgba(118, 202, 249, 0.32);
+  padding: 6px;
+  border-radius: 22px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1.5px solid rgba(186, 230, 253, 0.45);
+  box-shadow: 0 0 32px rgba(56, 189, 248, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6);
   z-index: 1;
 }
 
 .briti-skill-poster-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 15px;
-  background: linear-gradient(145deg, #38bdf8 0%, #0d6efd 52%, #003885 100%);
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 55%, #1e3a8a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   box-shadow:
-    0 8px 20px rgba(0, 22, 68, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    0 10px 24px rgba(0, 18, 56, 0.5),
+    inset 0 1px 0 #ffffff;
 }
 
 /* Frosted Pill Kicker with Live Cyan Dot */
@@ -134,24 +142,25 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 11px;
+  padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(118, 202, 249, 0.14);
-  border: 1px solid rgba(118, 202, 249, 0.36);
-  font-size: 0.62rem;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  font-size: 0.64rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #bae6fd;
   line-height: 1;
+  box-shadow: 0 2px 10px rgba(0, 18, 56, 0.3);
 }
 
 .briti-skill-poster-kicker__dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #76caf9;
-  box-shadow: 0 0 8px #76caf9;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
   flex-shrink: 0;
 }
 
@@ -161,36 +170,54 @@
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  width: 100%;
 }
 
 .briti-skill-poster-headline strong {
-  font-size: 1.18rem;
+  display: block;
+  font-size: 1.26rem;
   font-weight: 800;
-  line-height: 1.18;
+  line-height: 1.2;
   color: #ffffff;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
+  text-shadow: 0 2px 8px rgba(0, 10, 32, 0.75), 0 0 12px rgba(255, 255, 255, 0.2);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 .briti-skill-poster-headline span {
-  font-size: 1.24rem;
-  font-weight: 800;
-  line-height: 1.18;
-  background: linear-gradient(90deg, #e0f2fe 0%, #76caf9 55%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  letter-spacing: -0.02em;
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #38bdf8;
+  letter-spacing: -0.015em;
+  text-shadow:
+    0 0 16px rgba(56, 189, 248, 0.65),
+    0 2px 8px rgba(0, 10, 32, 0.8);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 .briti-skill-poster-desc {
   position: relative;
   z-index: 1;
   margin: 0;
-  max-width: 232px;
-  font-size: 0.77rem;
-  line-height: 1.48;
-  color: rgba(224, 242, 254, 0.9);
+  max-width: 260px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #f1f5f9;
+  text-shadow: 0 1px 4px rgba(0, 10, 32, 0.7);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 /* Compact Frosted Stats Pill */
@@ -201,18 +228,22 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 4px 12px;
+  padding: 4px 14px;
   border-radius: 999px;
-  background: rgba(0, 24, 68, 0.36);
-  border: 1px solid rgba(118, 202, 249, 0.28);
-  font-size: 0.68rem;
+  background: rgba(0, 20, 56, 0.55);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  font-size: 0.72rem;
   font-weight: 700;
-  color: #e0f2fe;
+  color: #ffffff;
   letter-spacing: 0.01em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 .briti-skill-poster-pills__sep {
-  color: #76caf9;
+  color: #38bdf8;
 }
 
 /* Single-Line Crisp Hero-White Pill CTA Button */
@@ -227,18 +258,19 @@
   width: 100%;
   max-width: 100%;
   margin-top: 2px;
-  padding: 6px 8px 6px 14px;
+  padding: 8px 10px 8px 16px;
   border-radius: 999px;
   background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%);
-  border: 1px solid rgba(255, 255, 255, 0.96);
-  color: #003885;
-  font-size: 0.77rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  color: #00337c;
+  font-size: 0.80rem;
   font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1;
   white-space: nowrap;
   box-shadow:
-    0 10px 24px rgba(0, 18, 56, 0.38),
+    0 12px 28px -4px rgba(0, 18, 56, 0.48),
+    0 0 18px rgba(186, 230, 253, 0.45),
     inset 0 1px 0 #ffffff;
   transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
@@ -249,16 +281,16 @@
 }
 
 .briti-skill-poster-cta__arrow {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0ea5e9 0%, #003885 100%);
+  background: linear-gradient(135deg, #0284c7 0%, #0045a5 100%);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 3px 10px rgba(0, 56, 133, 0.36);
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.45);
   transition: transform 0.18s ease, background 0.18s ease;
 }
 
@@ -267,15 +299,17 @@
 }
 
 .briti-skill-poster-trigger:hover .briti-skill-poster-cta {
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.02);
   background: #ffffff;
   box-shadow:
-    0 14px 28px rgba(0, 18, 56, 0.46),
-    0 0 0 3px rgba(118, 202, 249, 0.36);
+    0 16px 36px -4px rgba(0, 18, 56, 0.58),
+    0 0 24px rgba(56, 189, 248, 0.65),
+    inset 0 1px 0 #ffffff;
 }
 
 .briti-skill-poster-trigger:hover .briti-skill-poster-cta__arrow {
-  background: linear-gradient(135deg, #38bdf8 0%, #0050b8 100%);
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+  transform: translateX(2px);
   transform: translateX(2px);
 }
 
@@ -304,7 +338,13 @@
 
 @media (max-width: 1024px) {
   .briti-promo-poster-card.briti-promo-poster-card--skill-match {
-    width: 256px !important;
+    width: 310px !important;
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    margin: auto !important;
   }
 
   .briti-cinematic-stage.briti-cinematic-stage--skill-match .briti-robot-actor-wrap {
@@ -345,7 +385,13 @@
 
 @media (max-width: 991.98px) {
   .briti-promo-poster-card.briti-promo-poster-card--skill-match {
-    width: 248px !important;
+    width: 304px !important;
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    margin: auto !important;
   }
 
   .briti-cinematic-stage.briti-cinematic-stage--skill-match .briti-robot-actor-wrap {
@@ -355,133 +401,136 @@
 
 @media (max-width: 767.98px) {
   .briti-promo-poster-card.briti-promo-poster-card--skill-match {
-    width: 228px !important;
-    bottom: 148px !important;
-    right: 10px !important;
-    border-radius: 19px !important;
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    margin: auto !important;
+    bottom: auto !important;
+    top: auto !important;
+    width: min(92vw, 320px) !important;
+    max-width: 320px !important;
+    border-radius: 20px !important;
+    transform-origin: center center !important;
   }
 
-  .briti-cinematic-stage.briti-cinematic-stage--skill-match .briti-robot-actor-wrap {
-    right: 236px !important;
+  .briti-promo-poster-card.briti-promo-poster-card--skill-match .briti-promo-flyer__close {
+    top: 8px !important;
+    right: 8px !important;
+    width: 24px !important;
+    height: 24px !important;
   }
 
   .briti-skill-poster-trigger {
-    padding: 17px 12px 13px;
-    gap: 6px;
+    padding: 16px 14px 13px !important;
+    gap: 7px !important;
   }
 
   .briti-skill-poster-icon-wrap {
-    padding: 4px;
-    border-radius: 14px;
+    padding: 4px !important;
+    border-radius: 16px !important;
   }
 
   .briti-skill-poster-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 12px !important;
   }
 
   .briti-skill-poster-icon svg {
-    width: 18px;
-    height: 18px;
+    width: 22px !important;
+    height: 22px !important;
   }
 
   .briti-skill-poster-kicker {
-    font-size: 0.56rem;
-    padding: 3px 9px;
+    font-size: 0.58rem !important;
+    padding: 3px 10px !important;
+    gap: 5px !important;
   }
 
-  .briti-skill-poster-headline strong,
+  .briti-skill-poster-headline {
+    gap: 1px !important;
+  }
+
+  .briti-skill-poster-headline strong {
+    font-size: 1.05rem !important;
+    line-height: 1.15 !important;
+  }
+
   .briti-skill-poster-headline span {
-    font-size: 0.92rem;
+    font-size: 1.12rem !important;
+    line-height: 1.15 !important;
   }
 
   .briti-skill-poster-desc {
-    font-size: 0.67rem;
+    font-size: 0.72rem !important;
+    line-height: 1.36 !important;
+    max-width: 255px !important;
+    margin: 0 !important;
   }
 
   .briti-skill-poster-pills {
-    font-size: 0.62rem;
-    padding: 3px 9px;
-    gap: 6px;
+    font-size: 0.65rem !important;
+    padding: 3px 10px !important;
+    gap: 6px !important;
   }
 
   .briti-skill-poster-cta {
-    font-size: 0.66rem;
-    padding: 5px 6px 5px 10px;
-    gap: 6px;
+    font-size: 0.74rem !important;
+    padding: 5px 6px 5px 12px !important;
+    gap: 7px !important;
+    margin-top: 2px !important;
   }
 
   .briti-skill-poster-cta__arrow {
-    width: 20px;
-    height: 20px;
+    width: 22px !important;
+    height: 22px !important;
   }
 
   .briti-skill-poster-cta__arrow svg {
-    width: 11px;
-    height: 11px;
+    width: 12px !important;
+    height: 12px !important;
   }
 
   .briti-skill-poster-note {
-    font-size: 0.62rem;
+    font-size: 0.66rem !important;
+    margin-top: 1px !important;
   }
 }
 
 @media (max-width: 575.98px) {
   .briti-promo-poster-card.briti-promo-poster-card--skill-match {
-    width: 214px !important;
-    bottom: 144px !important;
-    right: 8px !important;
-  }
-
-  .briti-cinematic-stage.briti-cinematic-stage--skill-match .briti-robot-actor-wrap {
-    right: 222px !important;
-  }
-
-  .briti-skill-poster-trigger {
-    padding: 15px 10px 12px;
-  }
-
-  .briti-skill-poster-cta {
-    font-size: 0.63rem;
-    padding: 5px 5px 5px 9px;
-    gap: 5px;
-  }
-
-  .briti-skill-poster-cta__arrow {
-    width: 18px;
-    height: 18px;
-  }
-
-  .briti-skill-poster-cta__arrow svg {
-    width: 10px;
-    height: 10px;
-  }
-}
-
-@media (max-width: 379.98px) {
-  .briti-promo-poster-card.briti-promo-poster-card--skill-match {
-    width: 198px !important;
-    right: 6px !important;
-  }
-
-  .briti-cinematic-stage.briti-cinematic-stage--skill-match .briti-robot-actor-wrap {
-    right: 204px !important;
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    margin: auto !important;
+    max-width: 300px !important;
+    width: calc(100% - 28px) !important;
   }
 
   .briti-skill-poster-trigger {
-    padding: 14px 9px 11px;
+    padding: 15px 12px 12px !important;
+    gap: 6px !important;
+  }
+
+  .briti-skill-poster-headline strong {
+    font-size: 1.02rem !important;
+  }
+
+  .briti-skill-poster-headline span {
+    font-size: 1.08rem !important;
+  }
+
+  .briti-skill-poster-desc {
+    font-size: 0.70rem !important;
+    line-height: 1.34 !important;
+    max-width: 245px !important;
   }
 
   .briti-skill-poster-cta {
-    font-size: 0.59rem;
-    padding: 4px 5px 4px 8px;
-    gap: 5px;
-  }
-
-  .briti-skill-poster-cta__arrow {
-    width: 17px;
-    height: 17px;
+    font-size: 0.72rem !important;
+    padding: 5px 6px 5px 11px !important;
   }
 }
 

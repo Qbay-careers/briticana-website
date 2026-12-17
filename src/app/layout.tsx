@@ -168,7 +168,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
         />
-        <link rel="preload" as="image" href="/images/hero-map.webp" fetchPriority="high" />
         <link rel="stylesheet" href="/edumove/css/remixicon.css" />
         <link rel="stylesheet" href="/edumove/css/style.css" />
         <link rel="stylesheet" href="/edumove/css/responsive.css" />

@@ -1,251 +1,364 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-import SkillMatcherModal, { BrainCircuitIcon } from "@/components/marketing/SkillMatcherModal";
+import SkillMatcherModal from "@/components/marketing/SkillMatcherModal";
+import "@/styles/home-internship-popup.css";
 import "@/styles/skill-matcher-modal.css";
 
-export type AnimationScene =
-  | "scene1_pulling" // 0.0s – 2.6s: Robot stands in place, pulls with hands & tough expression as poster slowly glides in
-  | "settled"; // 2.6s+: Robot stands proud in hero pose beside poster with natural cyan eye blinking
+const LEGACY_POSTER_DISMISSED_KEY = "briticana_poster_dismissed";
+const MATCHER_CLOSE_MS = 380;
+const CARD_CLOSE_TO_SPOTLIGHT_MS = 280;
+const SPOTLIGHT_HOLD_MS = 3200;
+const SPOTLIGHT_EXIT_MS = 450;
+const CTA_REVEAL_DELAY_MS = 1550;
+const COUNT_UP_DELAY_MS = 750;
+const COUNT_UP_DURATION_MS = 650;
+const AUTO_CLOSE_AFTER_READ_MS = 5000;
+const WHATSAPP_SPOTLIGHT_EVENT = "briti:whatsapp-spotlight";
+
+type BritiWindow = Window & { __britiIntroPlayed?: boolean };
+type StagePhase =
+  | "poster"
+  | "closing-matcher"
+  | "closing-to-spotlight"
+  | "spotlight"
+  | "spotlight-exiting"
+  | "done";
+
+function hasIntroPlayedInDocument(): boolean {
+  if (typeof window === "undefined") return false;
+  return Boolean((window as BritiWindow).__britiIntroPlayed);
+}
+
+function markIntroPlayedInDocument(): void {
+  if (typeof window === "undefined") return;
+  (window as BritiWindow).__britiIntroPlayed = true;
+}
+
+function dispatchWhatsAppSpotlight(active: boolean): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent(WHATSAPP_SPOTLIGHT_EVENT, { detail: { active } }));
+}
 
 export default function HomeInternshipPopup() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isClosing, setIsClosing] = useState(false);
-  const [scene, setScene] = useState<AnimationScene>("scene1_pulling");
+  const [phase, setPhase] = useState<StagePhase>("poster");
+  const [isOpened, setIsOpened] = useState(false);
+  const [isCtaFocusable, setIsCtaFocusable] = useState(false);
   const [isMatcherOpen, setIsMatcherOpen] = useState(false);
+  const [domainCount, setDomainCount] = useState(0);
+  const actionLockRef = useRef(false);
+  const timersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
+
+  const clearScheduledTimers = useCallback(() => {
+    for (const timer of timersRef.current) {
+      clearTimeout(timer);
+    }
+    timersRef.current = [];
+  }, []);
+
+  const scheduleTimer = useCallback((fn: () => void, ms: number) => {
+    const id = setTimeout(fn, ms);
+    timersRef.current.push(id);
+    return id;
+  }, []);
+
+  const finishSpotlightToHome = useCallback(() => {
+    clearScheduledTimers();
+    dispatchWhatsAppSpotlight(false);
+    setPhase("spotlight-exiting");
+    scheduleTimer(() => {
+      setPhase("done");
+      setIsOpened(false);
+    }, SPOTLIGHT_EXIT_MS);
+  }, [clearScheduledTimers, scheduleTimer]);
+
+  const handleClose = useCallback(
+    (e?: React.MouseEvent) => {
+      if (e) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+      if (actionLockRef.current) return;
+      actionLockRef.current = true;
+      markIntroPlayedInDocument();
+      clearScheduledTimers();
+      setIsCtaFocusable(false);
+      setPhase("closing-to-spotlight");
+
+      scheduleTimer(() => {
+        setPhase("spotlight");
+        setIsOpened(false);
+        dispatchWhatsAppSpotlight(true);
+
+        scheduleTimer(() => {
+          finishSpotlightToHome();
+        }, SPOTLIGHT_HOLD_MS);
+      }, CARD_CLOSE_TO_SPOTLIGHT_MS);
+    },
+    [clearScheduledTimers, finishSpotlightToHome, scheduleTimer]
+  );
+
+  const handleOpenMatcher = useCallback(
+    (e?: React.MouseEvent) => {
+      if (e) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+      if (!isCtaFocusable || actionLockRef.current) return;
+      actionLockRef.current = true;
+      markIntroPlayedInDocument();
+      clearScheduledTimers();
+      dispatchWhatsAppSpotlight(false);
+      setPhase("closing-matcher");
+      setIsMatcherOpen(true);
+
+      scheduleTimer(() => {
+        setPhase("done");
+        setIsOpened(false);
+      }, MATCHER_CLOSE_MS);
+    },
+    [clearScheduledTimers, isCtaFocusable, scheduleTimer]
+  );
 
   useEffect(() => {
+    actionLockRef.current = false;
+
+    try {
+      window.localStorage.removeItem(LEGACY_POSTER_DISMISSED_KEY);
+      document.documentElement.classList.remove("briti-poster-dismissed");
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
+
+    if (hasIntroPlayedInDocument()) {
+      setPhase("done");
+      return;
+    }
+
     const prefersReducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReducedMotion) {
-      setIsOpen(true);
-      setScene("settled");
+      setIsOpened(true);
+      setDomainCount(39);
+      setIsCtaFocusable(true);
       return;
     }
 
-    const robotPullSrc = "/images/robot-pull.webp";
-    const robotHeroSrc = "/images/robot-hero.webp";
-
-    let mounted = true;
-    let tSettle: ReturnType<typeof setTimeout> | null = null;
-    let started = false;
-
-    const startAnimation = () => {
-      if (!mounted || started) return;
-      started = true;
-      setIsOpen(true);
-      setScene("scene1_pulling");
-
-      tSettle = setTimeout(() => {
-        if (mounted) {
-          setScene("settled");
-        }
-      }, 2600);
-    };
-
-    const img = new Image();
-    img.src = robotPullSrc;
-    if (img.complete) {
-      startAnimation();
-    } else {
-      img.onload = startAnimation;
-      img.onerror = startAnimation;
-    }
-
-    const heroWarmup = new Image();
-    heroWarmup.src = robotHeroSrc;
-
-    const fallbackTimer = setTimeout(() => {
-      startAnimation();
-    }, 350);
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        setIsOpened(true);
+      });
+    });
 
     return () => {
-      mounted = false;
-      if (tSettle) clearTimeout(tSettle);
-      clearTimeout(fallbackTimer);
+      cancelAnimationFrame(raf1);
+      if (raf2) cancelAnimationFrame(raf2);
+      clearScheduledTimers();
+      dispatchWhatsAppSpotlight(false);
     };
-  }, []);
+  }, [clearScheduledTimers]);
 
-  const handleClose = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    e.preventDefault();
-    setIsClosing(true);
-    setTimeout(() => {
-      setIsOpen(false);
-      setIsClosing(false);
-    }, 320);
-  };
+  // Smooth count-up from 0 to 39 starting at 750ms
+  useEffect(() => {
+    if (!isOpened) {
+      setDomainCount(0);
+      setIsCtaFocusable(false);
+      return;
+    }
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) {
+      setDomainCount(39);
+      setIsCtaFocusable(true);
+      const reducedAutoCloseTimer = setTimeout(() => {
+        handleClose();
+      }, AUTO_CLOSE_AFTER_READ_MS);
+      return () => clearTimeout(reducedAutoCloseTimer);
+    }
+
+    const ctaTimer = setTimeout(() => {
+      setIsCtaFocusable(true);
+    }, CTA_REVEAL_DELAY_MS);
+
+    let animId = 0;
+    const countTimer = setTimeout(() => {
+      const target = 39;
+      const startTime = performance.now();
+
+      const tick = (now: number) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / COUNT_UP_DURATION_MS, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        setDomainCount(Math.round(easeOut * target));
+
+        if (progress < 1) {
+          animId = requestAnimationFrame(tick);
+        }
+      };
+
+      animId = requestAnimationFrame(tick);
+    }, COUNT_UP_DELAY_MS);
+
+    const autoCloseTimer = setTimeout(() => {
+      handleClose();
+    }, AUTO_CLOSE_AFTER_READ_MS);
+
+    return () => {
+      clearTimeout(ctaTimer);
+      clearTimeout(countTimer);
+      clearTimeout(autoCloseTimer);
+      if (animId) cancelAnimationFrame(animId);
+    };
+  }, [handleClose, isOpened]);
+
+  // Prevent background scrolling while popup or blurred WhatsApp spotlight is active
+  useEffect(() => {
+    if (phase === "poster" || phase === "closing-to-spotlight" || phase === "spotlight") {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = originalOverflow;
+      };
+    }
+  }, [phase]);
+
+  const showStage = phase !== "done";
+  const showCard =
+    phase === "poster" || phase === "closing-matcher" || phase === "closing-to-spotlight";
+  const showSpotlightPrompt = phase === "spotlight" || phase === "spotlight-exiting";
+
+  const stageClassName = [
+    "briti-cinematic-stage",
+    phase === "closing-matcher" ? "is-closing" : "",
+    phase === "closing-to-spotlight" ? "is-blur-handoff" : "",
+    phase === "spotlight" ? "is-spotlight" : "",
+    phase === "spotlight-exiting" ? "is-spotlight is-spotlight-exiting" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const cardClassName = [
+    "briti-launch-card",
+    phase === "closing-matcher" || phase === "closing-to-spotlight"
+      ? "is-closing"
+      : isOpened
+        ? "is-open"
+        : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <>
-      {isOpen ? (
+      {showStage ? (
         <div
-          className={`briti-cinematic-stage briti-cinematic-stage--skill-match is-${scene} ${isClosing ? "is-closing" : ""}`}
+          className={stageClassName}
           aria-label="Briticana Skill Match — Discover Your Ideal Internship Domain"
+          onClick={phase === "spotlight" ? finishSpotlightToHome : undefined}
         >
-          {/* 1. Articulated 3D Robot Character Actor Body [z-index: 25] */}
-          <div className="briti-robot-actor-wrap" aria-hidden="true">
-            <div className="briti-robot-rig">
-              <div className="briti-robot-layer briti-robot-layer--pull">
-                <img
-                  src="/images/robot-pull.webp"
-                  alt="Briticana Robot Character Pulling Skill Match Poster"
-                  className="briti-robot-part-img"
-                  width={512}
-                  height={512}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-
-              <div className="briti-robot-layer briti-robot-layer--hero">
-                <img
-                  src="/images/robot-hero.webp"
-                  alt="Briticana Robot Mascot Standing in Hero Pose"
-                  className="briti-robot-part-img"
-                  width={512}
-                  height={512}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <img
-                  src="/images/robot-blink.webp"
-                  alt="Briticana Robot Mascot Eye Animation"
-                  className="briti-robot-eye-blink-overlay"
-                  width={512}
-                  height={512}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-
-              <div className="briti-robot-contact-shadow" />
-            </div>
-          </div>
-
-          {/* 2. Interactive Briticana Skill Match Poster Card [z-index: 26] */}
-          <div className="briti-promo-poster-card briti-promo-poster-card--skill-match">
-            <button
-              type="button"
-              className="briti-promo-flyer__close"
-              onClick={handleClose}
-              aria-label="Close skill match poster"
-              title="Close"
+          {showCard ? (
+            <div
+              className={cardClassName}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="briti-launch-heading"
+              onClick={(e) => e.stopPropagation()}
             >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+              {/* Close button is immediately visible and functional as soon as container appears */}
+              <button
+                type="button"
+                className="briti-launch-close"
+                id="close"
+                onClick={handleClose}
+                aria-label="Close"
               >
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
+                ✕
+              </button>
 
-            <button
-              type="button"
-              className="briti-skill-poster-trigger"
-              onClick={() => setIsMatcherOpen(true)}
-              aria-label="Open Briticana Skill Matcher to find your ideal internship domain"
-            >
-              <span className="briti-skill-poster-top-bar" aria-hidden="true" />
-              <span className="briti-skill-poster-mesh" aria-hidden="true" />
+              <div className="briti-launch-content">
+                {/* 450ms: Briticana logo */}
+                <div className="briti-launch-logo" aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/logo-white.webp"
+                    alt="Briticana Logo"
+                    width={44}
+                    height={44}
+                  />
+                </div>
 
-              <span className="briti-skill-poster-icon-wrap" aria-hidden="true">
-                <span className="briti-skill-poster-icon">
-                  <BrainCircuitIcon size={25} />
-                </span>
-              </span>
+                {/* 600ms: BRITICANA SKILL MATCH label */}
+                <div className="briti-launch-tag">BRITICANA SKILL MATCH</div>
 
-              <span className="briti-skill-poster-kicker">
-                <span className="briti-skill-poster-kicker__dot" aria-hidden="true" />
-                <span>BRITICANA SKILL MATCH</span>
-              </span>
+                {/* 750ms: 39 count-up with subtle cyan glow */}
+                <div className="briti-launch-big" aria-label="39">
+                  <span className="briti-launch-big__glow" aria-hidden="true" />
+                  <span className="briti-launch-big__num">{domainCount}</span>
+                </div>
 
-              <div className="briti-skill-poster-headline">
-                <strong>Discover Your Ideal</strong>
-                <span>Internship Domain</span>
-              </div>
+                {/* 950ms: DOMAINS text */}
+                <div className="briti-launch-dom">DOMAINS</div>
 
-              <span className="briti-skill-poster-desc">
-                Explore skills across 39 domains and find where your strengths fit.
-              </span>
+                {/* 1100ms: Heading */}
+                <h1 id="briti-launch-heading" className="briti-launch-title">
+                  Discover Your Ideal <span>Internship Domain</span>
+                </h1>
 
-              <span className="briti-skill-poster-pills" aria-hidden="true">
-                <span>39 Domains</span>
-                <span className="briti-skill-poster-pills__sep">•</span>
-                <span>100+ Skills</span>
-              </span>
+                {/* 1250ms: Supporting description */}
+                <p className="briti-launch-desc">
+                  Explore skills across 39 domains and find where your strengths fit.
+                </p>
 
-              <span className="briti-skill-poster-cta">
-                <span className="briti-skill-poster-cta__label">Find My Internship Domain</span>
-                <span className="briti-skill-poster-cta__arrow" aria-hidden="true">
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="12 5 19 12 12 19" />
-                  </svg>
-                </span>
-              </span>
+                {/* 1400ms: Stats badge */}
+                <div className="briti-launch-pill">39 Domains · 100+ Skills</div>
 
-              <span className="briti-skill-poster-note">
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.8"
-                  aria-hidden="true"
+                {/* 1550ms: CTA button with single soft light sweep */}
+                <button
+                  type="button"
+                  className="briti-launch-cta"
+                  onClick={handleOpenMatcher}
+                  tabIndex={isCtaFocusable ? 0 : -1}
+                  aria-hidden={!isCtaFocusable}
                 >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span>Free skill-based matching</span>
-              </span>
+                  <span>Find My Internship Domain</span>
+                  <i aria-hidden="true">→</i>
+                </button>
 
-              <span className="briti-poster-shimmer-sweep" aria-hidden="true" />
-            </button>
-          </div>
-
-          {/* 3. Robot Front Fists Overlay [z-index: 30] */}
-          <div
-            className="briti-robot-actor-wrap briti-robot-actor-wrap--fist-overlay"
-            aria-hidden="true"
-          >
-            <div className="briti-robot-rig">
-              <div className="briti-robot-layer briti-robot-layer--pull">
-                <img
-                  src="/images/robot-fist.webp"
-                  alt="Briticana Robot Mascot Holding Poster Edge"
-                  className="briti-robot-part-img"
-                  width={512}
-                  height={512}
-                  loading="lazy"
-                  decoding="async"
-                />
+                {/* 1700ms: Free skill-based matching note */}
+                <div className="briti-launch-free">✓ Free skill-based matching</div>
               </div>
             </div>
-          </div>
+          ) : null}
+
+          {showSpotlightPrompt ? (
+            <div
+              className={`briti-wa-prompt${phase === "spotlight-exiting" ? " is-exiting" : ""}`}
+              role="status"
+              aria-live="polite"
+              onClick={(e) => {
+                e.stopPropagation();
+                finishSpotlightToHome();
+              }}
+            >
+              <p className="briti-wa-prompt__question">
+                Have questions about your internship?
+              </p>
+              <div className="briti-wa-prompt__cta">
+                <span className="briti-wa-prompt__dot" aria-hidden="true" />
+                <span>Chat with us on WhatsApp</span>
+              </div>
+            </div>
+          ) : null}
         </div>
       ) : null}
 
-      {/* Interactive Briticana Skill Matcher Modal Popup */}
       <SkillMatcherModal isOpen={isMatcherOpen} onClose={() => setIsMatcherOpen(false)} />
     </>
   );

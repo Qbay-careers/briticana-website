@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import FloatingWhatsAppButton from "@/components/marketing/FloatingWhatsAppButton";
 import MarketingNav from "@/components/marketing/MarketingNav";
 import MarketingCopyrightBar from "@/components/marketing/sections/MarketingCopyrightBar";
 import MarketingFooterSection from "@/components/marketing/sections/MarketingFooterSection";
@@ -36,6 +37,7 @@ export default async function PortalLayout({ children }: PortalLayoutProps) {
         <MarketingFooterSection settings={settings} />
         <MarketingCopyrightBar />
       </footer>
+      <FloatingWhatsAppButton settings={settings} />
     </div>
   );
 }
