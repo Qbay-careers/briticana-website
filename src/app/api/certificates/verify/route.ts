@@ -5,10 +5,12 @@ import {
   getCertificateRecords,
   isCertificateSheetsConfigured,
 } from "@/lib/certificates/googleSheetsCertificates";
+import { hasCertificateScript, lookUpWithScript } from "@/lib/certificates/certificateScript";
 import type { VerifyCertificateApiResponse } from "@/lib/certificates/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 15;
@@ -186,7 +188,7 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!isCertificateSheetsConfigured()) {
+  if (!hasCertificateScript() && !isCertificateSheetsConfigured()) {
     console.error("Certificate verification failed: Google Sheets credentials or spreadsheet ID not configured.");
     return jsonResponse(
       {
@@ -200,7 +202,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const records = await getCertificateRecords();
+    const records = hasCertificateScript() ? await lookUpWithScript(trimmedId) : await getCertificateRecords();
     const { httpStatus, body } = searchCertificateRecords(records, trimmedId);
     return jsonResponse(body, httpStatus);
   } catch (error) {

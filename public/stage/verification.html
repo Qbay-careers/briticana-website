@@ -216,7 +216,7 @@ const note=(id,what,url)=>{const m=$(id);m.hidden=false;m.textContent=`This is a
 document.querySelectorAll('.ok input').forEach(c=>c.addEventListener('change',()=>{const e=c.closest('.ok').nextElementSibling;if(c.checked&&e&&e.matches('.er'))e.textContent=''}));
 const val=id=>$(id).value.trim();
 /* the website's own certificate check (Google Sheet with the official records) */
-const look=async()=>{const m=$('rs'),b=$('fm').querySelector('button'),add=(t,x,p=m)=>{const e=document.createElement(t);e.textContent=x;p.append(e);return e};if(b.disabled)return;b.disabled=true;b.textContent='Checking...';let d={};
+const look=async()=>{const m=$('rs'),b=$('fm').querySelector('button'),add=(t,x,p=m)=>{const e=document.createElement(t);e.textContent=x;p.append(e);return e};if(b.disabled)return;const n=val('vc').toUpperCase().replace(/[^A-Z0-9]/g,'');if(/^BRC[A-Z2-9]{12}$/.test(n)){location.href='https://lms.briticana.us/verify/'+n.replace(/^(BRC)(.{4})(.{4})(.{4})$/,'$1-$2-$3-$4');return}b.disabled=true;b.textContent='Checking...';let d={};
  try{const r=await fetch('/api/certificates/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:val('vc')})});d=await r.json()}catch(e){}finally{b.disabled=false;b.textContent='Verify'}
  m.textContent='';m.hidden=false;
  if(!d.ok){const h={not_found:['Certificate not found','We could not find this ID in the official Briticana records. Please check the ID and try again.'],invalid_input:['Please check the ID',d.message],duplicate_certificate_id:['Please contact us about this ID',d.message],rate_limited:['Too many checks',d.message]}[d.status]||['We cannot check right now','Please try again shortly.'];add('h2',h[0]);add('p',h[1]);m.dataset.s='no'}
