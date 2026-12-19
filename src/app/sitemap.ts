@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 
-import { SUPPLEMENTAL_CORE_TRACKS } from "@/lib/internships/supplementalTracks";
 import { getSiteBaseUrl } from "@/lib/seo/siteSeo";
+
+// every page of the new design, written together with the pages in public/stage
+import stageRoutes from "../../stage-routes.json";
 
 const STATIC_PUBLIC_ROUTES: Array<{
   path: string;
@@ -18,6 +20,7 @@ const STATIC_PUBLIC_ROUTES: Array<{
   { path: "/google-apply", changeFrequency: "monthly", priority: 0.7 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/collaborate", changeFrequency: "monthly", priority: 0.7 },
   { path: "/faq", changeFrequency: "monthly", priority: 0.7 },
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.4 },
   { path: "/terms-and-conditions", changeFrequency: "yearly", priority: 0.4 },
@@ -27,7 +30,7 @@ const STATIC_PUBLIC_ROUTES: Array<{
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteBaseUrl();
-  const lastModified = new Date("2026-11-12T00:00:00.000Z");
+  const lastModified = new Date("2026-12-19T00:00:00.000Z");
 
   const entries: MetadataRoute.Sitemap = STATIC_PUBLIC_ROUTES.map((route) => ({
     url: `${baseUrl}${route.path}`,
@@ -36,13 +39,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route.priority,
   }));
 
-  const seenSlugs = new Set<string>();
-  for (const track of SUPPLEMENTAL_CORE_TRACKS) {
-    const slug = track.slug?.current?.trim();
-    if (!slug || seenSlugs.has(slug)) continue;
-    seenSlugs.add(slug);
+  for (const route of stageRoutes) {
+    if (!route.startsWith("/internships/")) continue;
     entries.push({
-      url: `${baseUrl}/internships/${slug}`,
+      url: `${baseUrl}${route}`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.7,
