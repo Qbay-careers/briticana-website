@@ -1,3 +1,8 @@
+import { readFileSync } from "node:fs";
+
+// Pages of the new design: ready-made HTML in public/stage, shown at the same addresses as before.
+const stageRoutes = JSON.parse(readFileSync(new URL("./stage-routes.json", import.meta.url), "utf8"));
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   compress: true,
@@ -19,8 +24,21 @@ const nextConfig = {
       },
     ],
   },
+  async rewrites() {
+    return {
+      beforeFiles: stageRoutes.map((route) => ({
+        source: route,
+        destination: route === "/" ? "/stage/index.html" : `/stage${route}.html`,
+      })),
+    };
+  },
   async headers() {
     return [
+      {
+        // Google should only list the normal addresses, never the files behind them
+        source: "/stage/:path*.html",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
       {
         source: "/:all*(svg|jpg|jpeg|png|webp|avif|ico|woff|woff2|ttf|mp4|webm)",
         headers: [

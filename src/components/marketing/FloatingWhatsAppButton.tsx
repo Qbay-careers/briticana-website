@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import type { SiteSettings } from "@/lib/sanity/types";
 
-const DEFAULT_WHATSAPP_NUMBER = "17342498898";
+const DEFAULT_WHATSAPP_NUMBER = "447349075069";
 const WHATSAPP_SPOTLIGHT_EVENT = "briti:whatsapp-spotlight";
 
 function resolveWhatsAppHref(settings?: SiteSettings | null): string {
