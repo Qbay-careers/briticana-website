@@ -1,11 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { searchCertificateRecords } from "@/lib/certificates/columnMapper";
-import {
-  getCertificateRecords,
-  isCertificateSheetsConfigured,
-} from "@/lib/certificates/googleSheetsCertificates";
-import { hasCertificateScript, lookUpWithScript } from "@/lib/certificates/certificateScript";
+import { lookUpWithScript } from "@/lib/certificates/certificateScript";
 import type { VerifyCertificateApiResponse } from "@/lib/certificates/types";
 
 export const runtime = "nodejs";
@@ -188,26 +184,13 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!hasCertificateScript() && !isCertificateSheetsConfigured()) {
-    console.error("Certificate verification failed: Google Sheets credentials or spreadsheet ID not configured.");
-    return jsonResponse(
-      {
-        ok: false,
-        status: "service_unavailable",
-        error: "Verification Temporarily Unavailable",
-        message: "Please try again shortly.",
-      },
-      503,
-    );
-  }
-
   try {
-    const records = hasCertificateScript() ? await lookUpWithScript(trimmedId) : await getCertificateRecords();
+    const records = await lookUpWithScript(trimmedId);
     const { httpStatus, body } = searchCertificateRecords(records, trimmedId);
     return jsonResponse(body, httpStatus);
   } catch (error) {
     console.error(
-      "Certificate verification Google Sheets error:",
+      "Certificate Sheet error:",
       error instanceof Error ? error.message : "Unknown error",
     );
     return jsonResponse(
