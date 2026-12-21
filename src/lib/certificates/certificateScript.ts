@@ -3,11 +3,11 @@ import type { PublicCertificateRecord } from "@/lib/certificates/types";
 
 /**
  * The web app link of the small script inside the certificate Sheet (Certificates.gs). It only answers for one exact ID and only
- * with the public columns. Empty: the older way with a Google service account is used.
+ * with the public columns, so the link is no secret.
  */
-const CERTIFICATE_SCRIPT_URL = process.env.CERTIFICATE_SCRIPT_URL?.trim() || "";
-
-export const hasCertificateScript = () => CERTIFICATE_SCRIPT_URL !== "";
+const CERTIFICATE_SCRIPT_URL =
+  process.env.CERTIFICATE_SCRIPT_URL?.trim() ||
+  "https://script.google.com/macros/s/AKfycbw5Q6_RjQsl-8HTAtiB3llRSg2yoON-gHU9w1O9AfWidduYfCOMoU6CmK7Qo557H1DmHg/exec";
 
 export async function lookUpWithScript(id: string): Promise<PublicCertificateRecord[]> {
   const r = await fetch(CERTIFICATE_SCRIPT_URL, {
